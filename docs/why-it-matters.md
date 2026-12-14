@@ -53,7 +53,7 @@ from A to F**, based on six checks:
 
 Every problem comes with **the file, the line, and the exact line of XAML to add**. For example:
 
-> **High: Button has no AutomationId.** (`MainWindow.xaml:29`)
+> **High: Button (tooltip "Refresh") has no AutomationId.** (`MainWindow.xaml:29`)
 > Fix: add `AutomationProperties.AutomationId="RefreshButton"` to this element.
 
 ## How it changes the conversation with developers

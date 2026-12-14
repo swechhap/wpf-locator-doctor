@@ -11,6 +11,9 @@ and tests still break when IDs are missing, duplicated or renamed. WPF Locator D
 are they there, set on purpose, unique, still the same as last time, and actually visible to test tools.
 It gives each screen and the whole app a score from 0 to 100 and a grade from A to F. Every problem comes with the file, the line, and the line of XAML to add.
 
+**New: locators without an inspect tool.** The live scan lists every element on the open windows with ready-to-paste
+FlaUI and Appium code, best locator first, plus backups. It writes them as Markdown, JSON (to generate page objects) and CSV (for spreadsheets).
+
 **New: an MCP server** so AI assistants (Claude Code, Copilot, Cursor…) can score your project and add the missing IDs for you,
 and, on Windows, explore the running app: see the screen as test tools do, get ranked locators that are checked to find exactly
 one element, click, type, wait and take screenshots.
@@ -46,9 +49,10 @@ Screens (worst first):
   A      100  SettingsWindow  (7 controls, 0 problems)
 
 Problems: 18 (6 high, 4 medium, 8 low)
-  HIGH   WT001 Button has no AutomationId.  [MainWindow.xaml:29]
+  HIGH   WT001 MenuItem "Exit" has no AutomationId.  [MainWindow.xaml:16]
+  HIGH   WT001 Button (tooltip "Refresh") has no AutomationId.  [MainWindow.xaml:29]
   HIGH   WT004 "ActionButton" is used 2 times on this screen (line 44, line 45).  [MainWindow.xaml:44]
-  HIGH   WT006 StarRating derives from Control and doesn't override OnCreateAutomationPeer, so test tools can't see it.  [Controls/StarRating.cs:13]
+  HIGH   WT006 StarRating derives from Control and doesn't override OnCreateAutomationPeer, so test tools can't see it. It is used 1 time(s) in XAML.  [Controls/StarRating.cs:13]
   MEDIUM WT003 Button "Clear" has the ID "Button_1", which looks machine-generated.  [MainWindow.xaml:27]
   MEDIUM WT005 Rows in ListBox "Recent orders" have no unique ID.  [MainWindow.xaml:57]
   …
@@ -56,10 +60,26 @@ Problems: 18 (6 high, 4 medium, 8 low)
 
 The full report (`testability-report.md`) tells you exactly what to add:
 
-> - **High: Control has no AutomationId.** Button has no AutomationId. (`MainWindow.xaml:29`)
+> - **High: Control has no AutomationId.** Button (tooltip "Refresh") has no AutomationId. (`MainWindow.xaml:29`)
 >   - Fix: Add `AutomationProperties.AutomationId="RefreshButton"` to this element.
 > - **Medium: ID looks machine-generated.** Button "Clear" has the ID "Button_1", which looks machine-generated. (`MainWindow.xaml:27`)
 >   - Fix: Replace it with a meaningful ID, e.g. `AutomationProperties.AutomationId="ClearButton"`.
+
+The live scan also writes `locators.md`: how to find each element in a test. A few rows from the practice app's main window
+(some columns left out):
+
+| Element | Strength | Note | FlaUI locator | Appium locator |
+|---|---|---|---|---|
+| Button "Search" #SearchButton | high | | `window.FindFirstDescendant(cf => cf.ByAutomationId("SearchButton"))` | `driver.FindElement(MobileBy.AccessibilityId("SearchButton"))` |
+| CheckBox "Only my orders" #OnlyMineCheckBox | high | | `window.FindFirstDescendant(cf => cf.ByAutomationId("OnlyMineCheckBox"))` | `driver.FindElement(MobileBy.AccessibilityId("OnlyMineCheckBox"))` |
+| Button "Clear" #Button_1 | medium | Generated-looking ID, may change | `window.FindFirstDescendant(cf => cf.ByName("Clear").And(cf.ByControlType(ControlType.Button)))` | `driver.FindElement(By.XPath("//Button[@Name='Clear']"))` |
+| Button "Delete" #ActionButton | medium | ID is used more than once, give it a unique one | `window.FindFirstDescendant(cf => cf.ByName("Delete").And(cf.ByControlType(ControlType.Button)))` | `driver.FindElement(By.XPath("//Button[@Name='Delete']"))` |
+| Button | low | Add an AutomationId | `window.FindAllDescendants(cf => cf.ByControlType(ControlType.Button))[5]` | `driver.FindElement(By.XPath("(//Button)[6]"))` |
+
+Every locator is checked to find exactly one element. Where the best one is weak, the report says what the developers should add.
+
+**See the full sample reports:** [docs/sample-report](docs/sample-report/README.md) has every file both scans write for the
+practice app: the testability reports, and the locators as Markdown, JSON and CSV.
 
 ## Two ways to scan
 
@@ -121,6 +141,8 @@ The live scan also writes the locators for every element it saw, so testers don'
 
 Every locator listed finds exactly one element on its window. Only open windows and list rows on screen are covered, so open
 each screen you need and scan again.
+
+To see every one of these files before you scan your own app, open the [sample reports](docs/sample-report/README.md).
 
 ## Use it from an AI assistant (MCP server)
 
@@ -202,6 +224,7 @@ samples/PracticeApp           A small WPF app with one example of each problem (
 tests/                        Automated tests (run with: dotnet test WpfLocatorDoctor.slnx).
 benchmark/                    Runs the tool on 11 open-source WPF apps and checks it against UI Automation (docs/benchmark.md).
 docs/benchmark.md             Benchmark results: crashes, speed, precision, live agreement, and follow-ups.
+docs/sample-report/           Real reports and locator files from scanning the practice app.
 docs/why-it-matters.md        Why testability matters, for testers and the developers they work with.
 docs/mcp-server.md            How to set up and use the MCP server.
 docs/research-analysis.md     Research behind this project.
@@ -222,6 +245,7 @@ dotnet test WpfLocatorDoctor.slnx
 | Scores, grades and problem reports | Hand-built scans with known answers | `ScorerTests`, `EdgeCaseTests` |
 | Live scan decisions (what counts as a control, rows, opaque areas, limits) | A fake UI tree, so no Windows or running app is needed | `LiveTreeWalkerTests` |
 | ID suggestions and reports (Markdown, JSON, terminal) | Direct checks of the output text | `HeuristicsAndReportTests`, `EdgeCaseTests` |
+| Locator files (Markdown, JSON, CSV) | Direct checks of the output, including CSV quoting and duplicate IDs | `LocatorReportTests` |
 | The command line: every command, option, error message and exit code | Runs the command in-process against temporary folders | `tests/WpfLocatorDoctor.Cli.Tests` |
 | The MCP tools' answers: scores, filters, suggested IDs, exact XAML edits, baseline comparison, error messages | The practice app and temporary projects; one test applies every suggested edit and re-scores | `ProjectDoctorTests`, `XamlFixPlannerTests` |
 | The live MCP tools' decisions: what a snapshot shows, locator ranking and code, matching, how to click or type, waiting, allowed apps | A fake app, so no Windows or running app is needed | `LiveSessionTests` |

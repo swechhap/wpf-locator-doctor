@@ -1,0 +1,597 @@
+{
+  "tool": "wpf-locator-doctor",
+  "toolVersion": "0.1.0",
+  "generatedAt": "2026-12-14T15:03:52.768253+00:00",
+  "mode": "source",
+  "target": "samples/PracticeApp",
+  "overall": {
+    "score": 86.5,
+    "grade": "B",
+    "checks": [
+      {
+        "id": "coverage",
+        "title": "ID coverage",
+        "weight": 30,
+        "earned": 25,
+        "possible": 31,
+        "measured": true,
+        "percent": 80.6,
+        "detail": "25 of 31 controls have an AutomationId."
+      },
+      {
+        "id": "quality",
+        "title": "ID quality",
+        "weight": 15,
+        "earned": 22.599999999999998,
+        "possible": 25,
+        "measured": true,
+        "percent": 90.4,
+        "detail": "19 set on purpose, 5 borrowed from x:Name, 1 look generated."
+      },
+      {
+        "id": "uniqueness",
+        "title": "Uniqueness and rows",
+        "weight": 20,
+        "earned": 27,
+        "possible": 31,
+        "measured": true,
+        "percent": 87.1,
+        "detail": "1 ID(s) used more than once; 1 of 2 data lists have identifiable rows."
+      },
+      {
+        "id": "stability",
+        "title": "Stability",
+        "weight": 15,
+        "earned": 0,
+        "possible": 0,
+        "measured": false,
+        "detail": "Not measured. Run again with --baseline <previous report.json> to compare."
+      },
+      {
+        "id": "visibility",
+        "title": "Visible to test tools",
+        "weight": 10,
+        "earned": 30,
+        "possible": 32,
+        "measured": true,
+        "percent": 93.8,
+        "detail": "2 invisible control(s), 0 opaque area(s)."
+      },
+      {
+        "id": "names",
+        "title": "Readable names",
+        "weight": 10,
+        "earned": 26,
+        "possible": 29,
+        "measured": true,
+        "percent": 89.7,
+        "detail": "26 of 29 controls have a readable name."
+      }
+    ],
+    "elementCount": 40,
+    "interactiveCount": 31
+  },
+  "screens": [
+    {
+      "name": "MainWindow",
+      "origin": "MainWindow.xaml",
+      "summary": {
+        "score": 80.5,
+        "grade": "B",
+        "checks": [
+          {
+            "id": "coverage",
+            "title": "ID coverage",
+            "weight": 30,
+            "earned": 15,
+            "possible": 21,
+            "measured": true,
+            "percent": 71.4,
+            "detail": "15 of 21 controls have an AutomationId."
+          },
+          {
+            "id": "quality",
+            "title": "ID quality",
+            "weight": 15,
+            "earned": 13.2,
+            "possible": 15,
+            "measured": true,
+            "percent": 88,
+            "detail": "11 set on purpose, 3 borrowed from x:Name, 1 look generated."
+          },
+          {
+            "id": "uniqueness",
+            "title": "Uniqueness and rows",
+            "weight": 20,
+            "earned": 15,
+            "possible": 19,
+            "measured": true,
+            "percent": 78.9,
+            "detail": "1 ID(s) used more than once; 1 of 2 data lists have identifiable rows."
+          },
+          {
+            "id": "stability",
+            "title": "Stability",
+            "weight": 15,
+            "earned": 0,
+            "possible": 0,
+            "measured": false,
+            "detail": "Not measured. Run again with --baseline <previous report.json> to compare."
+          },
+          {
+            "id": "visibility",
+            "title": "Visible to test tools",
+            "weight": 10,
+            "earned": 20,
+            "possible": 22,
+            "measured": true,
+            "percent": 90.9,
+            "detail": "2 invisible control(s), 0 opaque area(s)."
+          },
+          {
+            "id": "names",
+            "title": "Readable names",
+            "weight": 10,
+            "earned": 17,
+            "possible": 19,
+            "measured": true,
+            "percent": 89.5,
+            "detail": "17 of 19 controls have a readable name."
+          }
+        ],
+        "elementCount": 27,
+        "interactiveCount": 21
+      },
+      "automationIds": [
+        "ActionButton",
+        "DeliveryRating",
+        "FileMenu",
+        "LinesTab",
+        "OnlyMineCheckBox",
+        "OpenSettingsMenuItem",
+        "OrderTabs",
+        "OrdersGrid",
+        "OrdersList",
+        "OrdersWindow",
+        "SaveButton",
+        "SearchBox",
+        "SearchButton",
+        "ShippingAddress"
+      ],
+      "findingCount": 14
+    },
+    {
+      "name": "SettingsWindow",
+      "origin": "SettingsWindow.xaml",
+      "summary": {
+        "score": 100,
+        "grade": "A",
+        "checks": [
+          {
+            "id": "coverage",
+            "title": "ID coverage",
+            "weight": 30,
+            "earned": 7,
+            "possible": 7,
+            "measured": true,
+            "percent": 100,
+            "detail": "7 of 7 controls have an AutomationId."
+          },
+          {
+            "id": "quality",
+            "title": "ID quality",
+            "weight": 15,
+            "earned": 7,
+            "possible": 7,
+            "measured": true,
+            "percent": 100,
+            "detail": "7 set on purpose."
+          },
+          {
+            "id": "uniqueness",
+            "title": "Uniqueness and rows",
+            "weight": 20,
+            "earned": 8,
+            "possible": 8,
+            "measured": true,
+            "percent": 100,
+            "detail": "0 ID(s) used more than once; 0 of 0 data lists have identifiable rows."
+          },
+          {
+            "id": "stability",
+            "title": "Stability",
+            "weight": 15,
+            "earned": 0,
+            "possible": 0,
+            "measured": false,
+            "detail": "Not measured. Run again with --baseline <previous report.json> to compare."
+          },
+          {
+            "id": "visibility",
+            "title": "Visible to test tools",
+            "weight": 10,
+            "earned": 7,
+            "possible": 7,
+            "measured": true,
+            "percent": 100,
+            "detail": "0 invisible control(s), 0 opaque area(s)."
+          },
+          {
+            "id": "names",
+            "title": "Readable names",
+            "weight": 10,
+            "earned": 7,
+            "possible": 7,
+            "measured": true,
+            "percent": 100,
+            "detail": "7 of 7 controls have a readable name."
+          }
+        ],
+        "elementCount": 8,
+        "interactiveCount": 7
+      },
+      "automationIds": [
+        "DarkThemeOption",
+        "DisplayNameInput",
+        "EmailUpdatesCheckBox",
+        "FontSizeSlider",
+        "LightThemeOption",
+        "SettingsCancelButton",
+        "SettingsOkButton",
+        "SettingsWindow"
+      ],
+      "findingCount": 0
+    },
+    {
+      "name": "AddressPanel",
+      "origin": "Views/AddressPanel.xaml",
+      "summary": {
+        "score": 92.5,
+        "grade": "A",
+        "checks": [
+          {
+            "id": "coverage",
+            "title": "ID coverage",
+            "weight": 30,
+            "earned": 3,
+            "possible": 3,
+            "measured": true,
+            "percent": 100,
+            "detail": "3 of 3 controls have an AutomationId."
+          },
+          {
+            "id": "quality",
+            "title": "ID quality",
+            "weight": 15,
+            "earned": 2.4,
+            "possible": 3,
+            "measured": true,
+            "percent": 80,
+            "detail": "1 set on purpose, 2 borrowed from x:Name."
+          },
+          {
+            "id": "uniqueness",
+            "title": "Uniqueness and rows",
+            "weight": 20,
+            "earned": 4,
+            "possible": 4,
+            "measured": true,
+            "percent": 100,
+            "detail": "0 ID(s) used more than once; 0 of 0 data lists have identifiable rows."
+          },
+          {
+            "id": "stability",
+            "title": "Stability",
+            "weight": 15,
+            "earned": 0,
+            "possible": 0,
+            "measured": false,
+            "detail": "Not measured. Run again with --baseline <previous report.json> to compare."
+          },
+          {
+            "id": "visibility",
+            "title": "Visible to test tools",
+            "weight": 10,
+            "earned": 3,
+            "possible": 3,
+            "measured": true,
+            "percent": 100,
+            "detail": "0 invisible control(s), 0 opaque area(s)."
+          },
+          {
+            "id": "names",
+            "title": "Readable names",
+            "weight": 10,
+            "earned": 2,
+            "possible": 3,
+            "measured": true,
+            "percent": 66.7,
+            "detail": "2 of 3 controls have a readable name."
+          }
+        ],
+        "elementCount": 5,
+        "interactiveCount": 3
+      },
+      "automationIds": [
+        "CityBox",
+        "CityLabel",
+        "PostcodeInput",
+        "StreetBox"
+      ],
+      "findingCount": 3
+    }
+  ],
+  "findings": [
+    {
+      "ruleId": "WT001",
+      "severity": "high",
+      "title": "Control has no AutomationId",
+      "message": "MenuItem \"Exit\" has no AutomationId.",
+      "screen": "MainWindow",
+      "element": "MenuItem \"Exit\"",
+      "location": {
+        "file": "MainWindow.xaml",
+        "line": 16,
+        "column": 18
+      },
+      "suggestion": "Add AutomationProperties.AutomationId=\"ExitMenuItem\" to this element.",
+      "occurrences": 1
+    },
+    {
+      "ruleId": "WT001",
+      "severity": "high",
+      "title": "Control has no AutomationId",
+      "message": "Button (tooltip \"Refresh\") has no AutomationId.",
+      "screen": "MainWindow",
+      "element": "Button (tooltip \"Refresh\")",
+      "location": {
+        "file": "MainWindow.xaml",
+        "line": 29,
+        "column": 14
+      },
+      "suggestion": "Add AutomationProperties.AutomationId=\"RefreshButton\" to this element.",
+      "occurrences": 1
+    },
+    {
+      "ruleId": "WT001",
+      "severity": "high",
+      "title": "Control has no AutomationId",
+      "message": "ComboBox at Window > DockPanel > StackPanel > ComboBox has no AutomationId.",
+      "screen": "MainWindow",
+      "element": "ComboBox at Window > DockPanel > StackPanel > ComboBox",
+      "location": {
+        "file": "MainWindow.xaml",
+        "line": 33,
+        "column": 14
+      },
+      "suggestion": "Add AutomationProperties.AutomationId=\"MainWindowComboBox\" to this element.",
+      "occurrences": 1
+    },
+    {
+      "ruleId": "WT001",
+      "severity": "high",
+      "title": "Control has no AutomationId",
+      "message": "TabItem \"Details\" has no AutomationId.",
+      "screen": "MainWindow",
+      "element": "TabItem \"Details\"",
+      "location": {
+        "file": "MainWindow.xaml",
+        "line": 90,
+        "column": 18
+      },
+      "suggestion": "Add AutomationProperties.AutomationId=\"DetailsTab\" to this element.",
+      "occurrences": 1
+    },
+    {
+      "ruleId": "WT004",
+      "severity": "high",
+      "title": "Same ID used more than once",
+      "message": "\"ActionButton\" is used 2 times on this screen (line 44, line 45).",
+      "screen": "MainWindow",
+      "element": "Button \"Delete\"",
+      "location": {
+        "file": "MainWindow.xaml",
+        "line": 44,
+        "column": 14
+      },
+      "suggestion": "Give each element its own AutomationId. If they are in a repeated section, give that section a unique ID too.",
+      "occurrences": 1
+    },
+    {
+      "ruleId": "WT006",
+      "severity": "high",
+      "title": "Custom control is invisible to test tools",
+      "message": "StarRating derives from Control and doesn't override OnCreateAutomationPeer, so test tools can't see it. It is used 1 time(s) in XAML.",
+      "screen": "(code)",
+      "element": "StarRating",
+      "location": {
+        "file": "Controls/StarRating.cs",
+        "line": 13,
+        "column": 14
+      },
+      "suggestion": "In StarRating, add: protected override AutomationPeer OnCreateAutomationPeer() => new FrameworkElementAutomationPeer(this); (or a custom peer that reports the right control type and actions).",
+      "occurrences": 1
+    },
+    {
+      "ruleId": "WT001",
+      "severity": "medium",
+      "title": "Control has no AutomationId",
+      "message": "Button \"View\" (inside a list row template) has no AutomationId.",
+      "screen": "MainWindow",
+      "element": "Button \"View\"",
+      "location": {
+        "file": "MainWindow.xaml",
+        "line": 81,
+        "column": 42
+      },
+      "suggestion": "Add AutomationProperties.AutomationId=\"ViewButton\" to this element.",
+      "occurrences": 1
+    },
+    {
+      "ruleId": "WT003",
+      "severity": "medium",
+      "title": "ID looks machine-generated",
+      "message": "Button \"Clear\" has the ID \"Button_1\", which looks machine-generated.",
+      "screen": "MainWindow",
+      "element": "Button \"Clear\"",
+      "location": {
+        "file": "MainWindow.xaml",
+        "line": 27,
+        "column": 14
+      },
+      "suggestion": "Replace it with a meaningful ID, e.g. AutomationProperties.AutomationId=\"ClearButton\".",
+      "occurrences": 1
+    },
+    {
+      "ruleId": "WT005",
+      "severity": "medium",
+      "title": "List rows can't be told apart",
+      "message": "Rows in ListBox \"Recent orders\" have no unique ID.",
+      "screen": "MainWindow",
+      "element": "ListBox \"Recent orders\"",
+      "location": {
+        "file": "MainWindow.xaml",
+        "line": 57,
+        "column": 14
+      },
+      "suggestion": "Add <ListBox.ItemContainerStyle><Style TargetType=\"ListBoxItem\"><Setter Property=\"AutomationProperties.AutomationId\" Value=\"{Binding Id}\"/></Style></ListBox.ItemContainerStyle> (use any field that is unique per row instead of Id).",
+      "occurrences": 1
+    },
+    {
+      "ruleId": "WT007",
+      "severity": "medium",
+      "title": "ID is set on an element test tools can't see",
+      "message": "local:ColorSwatchPanel [ColorSwatches] has the ID \"ColorSwatches\", but this element type isn't visible to UI Automation.",
+      "screen": "MainWindow",
+      "element": "local:ColorSwatchPanel [ColorSwatches]",
+      "location": {
+        "file": "MainWindow.xaml",
+        "line": 101,
+        "column": 26
+      },
+      "suggestion": "Put the ID on a child control tests actually use, or give the class an automation peer (override OnCreateAutomationPeer).",
+      "occurrences": 1
+    },
+    {
+      "ruleId": "WT002",
+      "severity": "low",
+      "title": "ID is borrowed from x:Name",
+      "message": "TextBox \"Street\" gets its ID \"StreetBox\" from x:Name.",
+      "screen": "AddressPanel",
+      "element": "TextBox \"Street\"",
+      "location": {
+        "file": "Views/AddressPanel.xaml",
+        "line": 19,
+        "column": 10
+      },
+      "suggestion": "Add AutomationProperties.AutomationId=\"StreetBox\" so renaming x:Name won't break tests.",
+      "occurrences": 1
+    },
+    {
+      "ruleId": "WT002",
+      "severity": "low",
+      "title": "ID is borrowed from x:Name",
+      "message": "TextBox \"City\" gets its ID \"CityBox\" from x:Name.",
+      "screen": "AddressPanel",
+      "element": "TextBox \"City\"",
+      "location": {
+        "file": "Views/AddressPanel.xaml",
+        "line": 22,
+        "column": 10
+      },
+      "suggestion": "Add AutomationProperties.AutomationId=\"CityBox\" so renaming x:Name won't break tests.",
+      "occurrences": 1
+    },
+    {
+      "ruleId": "WT002",
+      "severity": "low",
+      "title": "ID is borrowed from x:Name",
+      "message": "TextBox \"Search\" gets its ID \"SearchBox\" from x:Name.",
+      "screen": "MainWindow",
+      "element": "TextBox \"Search\"",
+      "location": {
+        "file": "MainWindow.xaml",
+        "line": 23,
+        "column": 14
+      },
+      "suggestion": "Add AutomationProperties.AutomationId=\"SearchBox\" so renaming x:Name won't break tests.",
+      "occurrences": 1
+    },
+    {
+      "ruleId": "WT002",
+      "severity": "low",
+      "title": "ID is borrowed from x:Name",
+      "message": "ListBox \"Recent orders\" gets its ID \"OrdersList\" from x:Name.",
+      "screen": "MainWindow",
+      "element": "ListBox \"Recent orders\"",
+      "location": {
+        "file": "MainWindow.xaml",
+        "line": 57,
+        "column": 14
+      },
+      "suggestion": "Add AutomationProperties.AutomationId=\"OrdersList\" so renaming x:Name won't break tests.",
+      "occurrences": 1
+    },
+    {
+      "ruleId": "WT002",
+      "severity": "low",
+      "title": "ID is borrowed from x:Name",
+      "message": "Button \"Remove\" gets its ID \"RemoveButton\" from x:Name.",
+      "screen": "MainWindow",
+      "element": "Button \"Remove\"",
+      "location": {
+        "file": "MainWindow.xaml",
+        "line": 61,
+        "column": 30
+      },
+      "suggestion": "Add AutomationProperties.AutomationId=\"RemoveButton\" so renaming x:Name won't break tests.",
+      "occurrences": 1
+    },
+    {
+      "ruleId": "WT008",
+      "severity": "low",
+      "title": "Control has no readable name",
+      "message": "TextBox [PostcodeInput] has no readable name.",
+      "screen": "AddressPanel",
+      "element": "TextBox [PostcodeInput]",
+      "location": {
+        "file": "Views/AddressPanel.xaml",
+        "line": 27,
+        "column": 10
+      },
+      "suggestion": "Connect its label with AutomationProperties.LabeledBy=\"{Binding ElementName=TheLabel}\" (or Target on the Label), or add AutomationProperties.Name=\"…\".",
+      "occurrences": 1
+    },
+    {
+      "ruleId": "WT008",
+      "severity": "low",
+      "title": "Control has no readable name",
+      "message": "Button (tooltip \"Refresh\") has no readable name.",
+      "screen": "MainWindow",
+      "element": "Button (tooltip \"Refresh\")",
+      "location": {
+        "file": "MainWindow.xaml",
+        "line": 29,
+        "column": 14
+      },
+      "suggestion": "Add AutomationProperties.Name=\"Refresh\" (icon-only controls have no text for tools to read).",
+      "occurrences": 1
+    },
+    {
+      "ruleId": "WT008",
+      "severity": "low",
+      "title": "Control has no readable name",
+      "message": "ComboBox at Window > DockPanel > StackPanel > ComboBox has no readable name.",
+      "screen": "MainWindow",
+      "element": "ComboBox at Window > DockPanel > StackPanel > ComboBox",
+      "location": {
+        "file": "MainWindow.xaml",
+        "line": 33,
+        "column": 14
+      },
+      "suggestion": "Connect its label with AutomationProperties.LabeledBy=\"{Binding ElementName=TheLabel}\" (or Target on the Label), or add AutomationProperties.Name=\"…\".",
+      "occurrences": 1
+    }
+  ],
+  "notes": []
+}

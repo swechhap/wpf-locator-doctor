@@ -1,0 +1,417 @@
+{
+  "tool": "wpf-locator-doctor",
+  "toolVersion": "0.1.0",
+  "generatedAt": "2026-12-14T01:29:48.2851113+00:00",
+  "mode": "live",
+  "target": "samples/PracticeApp/bin/Release/net10.0-windows/PracticeApp.exe",
+  "overall": {
+    "score": 69.7,
+    "grade": "C",
+    "checks": [
+      {
+        "id": "coverage",
+        "title": "ID coverage",
+        "weight": 30,
+        "earned": 16,
+        "possible": 35,
+        "measured": true,
+        "percent": 45.7,
+        "detail": "16 of 35 controls have an AutomationId."
+      },
+      {
+        "id": "quality",
+        "title": "ID quality",
+        "weight": 15,
+        "earned": 13.299999999999999,
+        "possible": 16,
+        "measured": true,
+        "percent": 83.1,
+        "detail": "9 set on purpose, 6 borrowed from x:Name, 1 look generated."
+      },
+      {
+        "id": "uniqueness",
+        "title": "Uniqueness and rows",
+        "weight": 20,
+        "earned": 16,
+        "possible": 23,
+        "measured": true,
+        "percent": 69.6,
+        "detail": "1 ID(s) used more than once; 1 of 2 data lists have identifiable rows."
+      },
+      {
+        "id": "stability",
+        "title": "Stability",
+        "weight": 15,
+        "earned": 0,
+        "possible": 0,
+        "measured": false,
+        "detail": "Not measured. Run again with --baseline <previous report.json> to compare."
+      },
+      {
+        "id": "visibility",
+        "title": "Visible to test tools",
+        "weight": 10,
+        "earned": 35,
+        "possible": 35,
+        "measured": true,
+        "percent": 100,
+        "detail": "0 invisible control(s), 0 opaque area(s)."
+      },
+      {
+        "id": "names",
+        "title": "Readable names",
+        "weight": 10,
+        "earned": 31,
+        "possible": 34,
+        "measured": true,
+        "percent": 91.2,
+        "detail": "31 of 34 controls have a readable name."
+      }
+    ],
+    "elementCount": 72,
+    "interactiveCount": 35
+  },
+  "screens": [
+    {
+      "name": "OrdersWindow",
+      "origin": "Orders",
+      "summary": {
+        "score": 69.7,
+        "grade": "C",
+        "checks": [
+          {
+            "id": "coverage",
+            "title": "ID coverage",
+            "weight": 30,
+            "earned": 16,
+            "possible": 35,
+            "measured": true,
+            "percent": 45.7,
+            "detail": "16 of 35 controls have an AutomationId."
+          },
+          {
+            "id": "quality",
+            "title": "ID quality",
+            "weight": 15,
+            "earned": 13.299999999999999,
+            "possible": 16,
+            "measured": true,
+            "percent": 83.1,
+            "detail": "9 set on purpose, 6 borrowed from x:Name, 1 look generated."
+          },
+          {
+            "id": "uniqueness",
+            "title": "Uniqueness and rows",
+            "weight": 20,
+            "earned": 16,
+            "possible": 23,
+            "measured": true,
+            "percent": 69.6,
+            "detail": "1 ID(s) used more than once; 1 of 2 data lists have identifiable rows."
+          },
+          {
+            "id": "stability",
+            "title": "Stability",
+            "weight": 15,
+            "earned": 0,
+            "possible": 0,
+            "measured": false,
+            "detail": "Not measured. Run again with --baseline <previous report.json> to compare."
+          },
+          {
+            "id": "visibility",
+            "title": "Visible to test tools",
+            "weight": 10,
+            "earned": 35,
+            "possible": 35,
+            "measured": true,
+            "percent": 100,
+            "detail": "0 invisible control(s), 0 opaque area(s)."
+          },
+          {
+            "id": "names",
+            "title": "Readable names",
+            "weight": 10,
+            "earned": 31,
+            "possible": 34,
+            "measured": true,
+            "percent": 91.2,
+            "detail": "31 of 34 controls have a readable name."
+          }
+        ],
+        "elementCount": 72,
+        "interactiveCount": 35
+      },
+      "automationIds": [
+        "ActionButton",
+        "FileMenu",
+        "LinesTab",
+        "OnlyMineCheckBox",
+        "OrderTabs",
+        "OrdersGrid",
+        "OrdersList",
+        "OrdersWindow",
+        "SaveButton",
+        "SearchBox",
+        "SearchButton"
+      ],
+      "findingCount": 31
+    }
+  ],
+  "findings": [
+    {
+      "ruleId": "WT001",
+      "severity": "high",
+      "title": "Control has no AutomationId",
+      "message": "Button (tooltip \"Refresh\") has no AutomationId.",
+      "screen": "OrdersWindow",
+      "element": "Button (tooltip \"Refresh\")",
+      "suggestion": "Ask the developers to add AutomationProperties.AutomationId=\"RefreshButton\" to the Button (tooltip \"Refresh\").",
+      "occurrences": 1
+    },
+    {
+      "ruleId": "WT001",
+      "severity": "high",
+      "title": "Control has no AutomationId",
+      "message": "ComboBox at Window > ComboBox has no AutomationId.",
+      "screen": "OrdersWindow",
+      "element": "ComboBox at Window > ComboBox",
+      "suggestion": "Ask the developers to add AutomationProperties.AutomationId=\"OrdersWindowComboBox\" to the ComboBox at Window > ComboBox.",
+      "occurrences": 1
+    },
+    {
+      "ruleId": "WT001",
+      "severity": "high",
+      "title": "Control has no AutomationId",
+      "message": "TabItem \"Details\" in \"OrderTabs\" has no AutomationId.",
+      "screen": "OrdersWindow",
+      "element": "TabItem \"Details\" in \"OrderTabs\"",
+      "suggestion": "Ask the developers to add AutomationProperties.AutomationId=\"DetailsTab\" to the TabItem \"Details\" in \"OrderTabs\".",
+      "occurrences": 1
+    },
+    {
+      "ruleId": "WT004",
+      "severity": "high",
+      "title": "Same ID used more than once",
+      "message": "\"ActionButton\" is used 2 times on this screen (Window > Button).",
+      "screen": "OrdersWindow",
+      "element": "Button \"Delete\"",
+      "suggestion": "Give each element its own AutomationId. If they are in a repeated section, give that section a unique ID too.",
+      "occurrences": 1
+    },
+    {
+      "ruleId": "WT001",
+      "severity": "medium",
+      "title": "Control has no AutomationId",
+      "message": "DataGridCell \"SO-1001\" in \"Order lines\" (inside a list row template) has no AutomationId.",
+      "screen": "OrdersWindow",
+      "element": "DataGridCell \"SO-1001\" in \"Order lines\"",
+      "suggestion": "Ask the developers to add AutomationProperties.AutomationId=\"SO1001DataGridCell\" to the DataGridCell \"SO-1001\" in \"Order lines\".",
+      "occurrences": 1
+    },
+    {
+      "ruleId": "WT001",
+      "severity": "medium",
+      "title": "Control has no AutomationId",
+      "message": "DataGridCell \"Contoso\" in \"Order lines\" (inside a list row template) has no AutomationId.",
+      "screen": "OrdersWindow",
+      "element": "DataGridCell \"Contoso\" in \"Order lines\"",
+      "suggestion": "Ask the developers to add AutomationProperties.AutomationId=\"ContosoDataGridCell\" to the DataGridCell \"Contoso\" in \"Order lines\".",
+      "occurrences": 1
+    },
+    {
+      "ruleId": "WT001",
+      "severity": "medium",
+      "title": "Control has no AutomationId",
+      "message": "DataGridCell \"Item: Order { OrderNumber = SO-1001, Cu…\" in \"Order lines\" (inside a list row template) has no AutomationId.",
+      "screen": "OrdersWindow",
+      "element": "DataGridCell \"Item: Order { OrderNumber = SO-1001, Cu…\" in \"Order lines\"",
+      "suggestion": "Ask the developers to add AutomationProperties.AutomationId=\"ItemOrderOrderNumberSO1001CustomerDataGridCell\" to the DataGridCell \"Item: Order { OrderNumber = SO-1001, Cu…\" in \"Order lines\".",
+      "occurrences": 1
+    },
+    {
+      "ruleId": "WT001",
+      "severity": "medium",
+      "title": "Control has no AutomationId",
+      "message": "Button \"View\" in \"Order lines\" (inside a list row template) has no AutomationId.",
+      "screen": "OrdersWindow",
+      "element": "Button \"View\" in \"Order lines\"",
+      "suggestion": "Ask the developers to add AutomationProperties.AutomationId=\"ViewButton\" to the Button \"View\" in \"Order lines\".",
+      "occurrences": 4
+    },
+    {
+      "ruleId": "WT001",
+      "severity": "medium",
+      "title": "Control has no AutomationId",
+      "message": "DataGridCell \"SO-1002\" in \"Order lines\" (inside a list row template) has no AutomationId.",
+      "screen": "OrdersWindow",
+      "element": "DataGridCell \"SO-1002\" in \"Order lines\"",
+      "suggestion": "Ask the developers to add AutomationProperties.AutomationId=\"SO1002DataGridCell\" to the DataGridCell \"SO-1002\" in \"Order lines\".",
+      "occurrences": 1
+    },
+    {
+      "ruleId": "WT001",
+      "severity": "medium",
+      "title": "Control has no AutomationId",
+      "message": "DataGridCell \"Fabrikam\" in \"Order lines\" (inside a list row template) has no AutomationId.",
+      "screen": "OrdersWindow",
+      "element": "DataGridCell \"Fabrikam\" in \"Order lines\"",
+      "suggestion": "Ask the developers to add AutomationProperties.AutomationId=\"FabrikamDataGridCell\" to the DataGridCell \"Fabrikam\" in \"Order lines\".",
+      "occurrences": 1
+    },
+    {
+      "ruleId": "WT001",
+      "severity": "medium",
+      "title": "Control has no AutomationId",
+      "message": "DataGridCell \"Item: Order { OrderNumber = SO-1002, Cu…\" in \"Order lines\" (inside a list row template) has no AutomationId.",
+      "screen": "OrdersWindow",
+      "element": "DataGridCell \"Item: Order { OrderNumber = SO-1002, Cu…\" in \"Order lines\"",
+      "suggestion": "Ask the developers to add AutomationProperties.AutomationId=\"ItemOrderOrderNumberSO1002CustomerDataGridCell\" to the DataGridCell \"Item: Order { OrderNumber = SO-1002, Cu…\" in \"Order lines\".",
+      "occurrences": 1
+    },
+    {
+      "ruleId": "WT001",
+      "severity": "medium",
+      "title": "Control has no AutomationId",
+      "message": "DataGridCell \"SO-1003\" in \"Order lines\" (inside a list row template) has no AutomationId.",
+      "screen": "OrdersWindow",
+      "element": "DataGridCell \"SO-1003\" in \"Order lines\"",
+      "suggestion": "Ask the developers to add AutomationProperties.AutomationId=\"SO1003DataGridCell\" to the DataGridCell \"SO-1003\" in \"Order lines\".",
+      "occurrences": 1
+    },
+    {
+      "ruleId": "WT001",
+      "severity": "medium",
+      "title": "Control has no AutomationId",
+      "message": "DataGridCell \"Northwind\" in \"Order lines\" (inside a list row template) has no AutomationId.",
+      "screen": "OrdersWindow",
+      "element": "DataGridCell \"Northwind\" in \"Order lines\"",
+      "suggestion": "Ask the developers to add AutomationProperties.AutomationId=\"NorthwindDataGridCell\" to the DataGridCell \"Northwind\" in \"Order lines\".",
+      "occurrences": 1
+    },
+    {
+      "ruleId": "WT001",
+      "severity": "medium",
+      "title": "Control has no AutomationId",
+      "message": "DataGridCell \"Item: Order { OrderNumber = SO-1003, Cu…\" in \"Order lines\" (inside a list row template) has no AutomationId.",
+      "screen": "OrdersWindow",
+      "element": "DataGridCell \"Item: Order { OrderNumber = SO-1003, Cu…\" in \"Order lines\"",
+      "suggestion": "Ask the developers to add AutomationProperties.AutomationId=\"ItemOrderOrderNumberSO1003CustomerDataGridCell\" to the DataGridCell \"Item: Order { OrderNumber = SO-1003, Cu…\" in \"Order lines\".",
+      "occurrences": 1
+    },
+    {
+      "ruleId": "WT001",
+      "severity": "medium",
+      "title": "Control has no AutomationId",
+      "message": "DataGridCell \"SO-1004\" in \"Order lines\" (inside a list row template) has no AutomationId.",
+      "screen": "OrdersWindow",
+      "element": "DataGridCell \"SO-1004\" in \"Order lines\"",
+      "suggestion": "Ask the developers to add AutomationProperties.AutomationId=\"SO1004DataGridCell\" to the DataGridCell \"SO-1004\" in \"Order lines\".",
+      "occurrences": 1
+    },
+    {
+      "ruleId": "WT001",
+      "severity": "medium",
+      "title": "Control has no AutomationId",
+      "message": "DataGridCell \"Adventure Works\" in \"Order lines\" (inside a list row template) has no AutomationId.",
+      "screen": "OrdersWindow",
+      "element": "DataGridCell \"Adventure Works\" in \"Order lines\"",
+      "suggestion": "Ask the developers to add AutomationProperties.AutomationId=\"AdventureWorksDataGridCell\" to the DataGridCell \"Adventure Works\" in \"Order lines\".",
+      "occurrences": 1
+    },
+    {
+      "ruleId": "WT001",
+      "severity": "medium",
+      "title": "Control has no AutomationId",
+      "message": "DataGridCell \"Item: Order { OrderNumber = SO-1004, Cu…\" in \"Order lines\" (inside a list row template) has no AutomationId.",
+      "screen": "OrdersWindow",
+      "element": "DataGridCell \"Item: Order { OrderNumber = SO-1004, Cu…\" in \"Order lines\"",
+      "suggestion": "Ask the developers to add AutomationProperties.AutomationId=\"ItemOrderOrderNumberSO1004CustomerDataGridCell\" to the DataGridCell \"Item: Order { OrderNumber = SO-1004, Cu…\" in \"Order lines\".",
+      "occurrences": 1
+    },
+    {
+      "ruleId": "WT003",
+      "severity": "medium",
+      "title": "ID looks machine-generated",
+      "message": "Button \"Clear\" has the ID \"Button_1\", which looks machine-generated.",
+      "screen": "OrdersWindow",
+      "element": "Button \"Clear\"",
+      "suggestion": "Replace it with a meaningful ID, e.g. AutomationProperties.AutomationId=\"ClearButton\".",
+      "occurrences": 1
+    },
+    {
+      "ruleId": "WT005",
+      "severity": "medium",
+      "title": "List rows can't be told apart",
+      "message": "Rows in ListBox \"Recent orders\" have no unique ID.",
+      "screen": "OrdersWindow",
+      "element": "ListBox \"Recent orders\"",
+      "suggestion": "Ask the developers to bind each row's AutomationId to a unique field of its data (for example an order number).",
+      "occurrences": 1
+    },
+    {
+      "ruleId": "WT002",
+      "severity": "low",
+      "title": "ID is borrowed from x:Name",
+      "message": "TextBox [SearchBox] gets its ID \"SearchBox\" from x:Name.",
+      "screen": "OrdersWindow",
+      "element": "TextBox [SearchBox]",
+      "suggestion": "Add AutomationProperties.AutomationId=\"SearchBox\" so renaming x:Name won't break tests.",
+      "occurrences": 1
+    },
+    {
+      "ruleId": "WT002",
+      "severity": "low",
+      "title": "ID is borrowed from x:Name",
+      "message": "ListBox \"Recent orders\" gets its ID \"OrdersList\" from x:Name.",
+      "screen": "OrdersWindow",
+      "element": "ListBox \"Recent orders\"",
+      "suggestion": "Add AutomationProperties.AutomationId=\"OrdersList\" so renaming x:Name won't break tests.",
+      "occurrences": 1
+    },
+    {
+      "ruleId": "WT002",
+      "severity": "low",
+      "title": "ID is borrowed from x:Name",
+      "message": "Button \"Remove\" in \"Recent orders\" gets its ID \"RemoveButton\" from x:Name.",
+      "screen": "OrdersWindow",
+      "element": "Button \"Remove\" in \"Recent orders\"",
+      "suggestion": "Add AutomationProperties.AutomationId=\"RemoveButton\" so renaming x:Name won't break tests.",
+      "occurrences": 4
+    },
+    {
+      "ruleId": "WT008",
+      "severity": "low",
+      "title": "Control has no readable name",
+      "message": "TextBox [SearchBox] has no readable name.",
+      "screen": "OrdersWindow",
+      "element": "TextBox [SearchBox]",
+      "suggestion": "Connect its label with AutomationProperties.LabeledBy=\"{Binding ElementName=TheLabel}\" (or Target on the Label), or add AutomationProperties.Name=\"…\".",
+      "occurrences": 1
+    },
+    {
+      "ruleId": "WT008",
+      "severity": "low",
+      "title": "Control has no readable name",
+      "message": "Button (tooltip \"Refresh\") has no readable name.",
+      "screen": "OrdersWindow",
+      "element": "Button (tooltip \"Refresh\")",
+      "suggestion": "Add AutomationProperties.Name=\"Refresh\" (icon-only controls have no text for tools to read).",
+      "occurrences": 1
+    },
+    {
+      "ruleId": "WT008",
+      "severity": "low",
+      "title": "Control has no readable name",
+      "message": "ComboBox at Window > ComboBox has no readable name.",
+      "screen": "OrdersWindow",
+      "element": "ComboBox at Window > ComboBox",
+      "suggestion": "Connect its label with AutomationProperties.LabeledBy=\"{Binding ElementName=TheLabel}\" (or Target on the Label), or add AutomationProperties.Name=\"…\".",
+      "occurrences": 1
+    }
+  ],
+  "notes": [
+    "Only windows that were open, and list rows that were on screen, were checked. Open other screens and scan again to cover them.",
+    "Matched 16 live IDs to the source code to learn where they come from."
+  ]
+}

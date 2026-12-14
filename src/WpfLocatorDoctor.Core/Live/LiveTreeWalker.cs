@@ -41,6 +41,8 @@ public interface ILiveNode
     /// the menu and in its pop-up window), and this tells the two apart from two different controls.
     /// </summary>
     string? RuntimeId => null;
+    /// <summary>The element's tooltip (UI Automation HelpText), e.g. "Minimize the window". Used to suggest names and IDs.</summary>
+    string? HelpText => null;
 }
 
 /// <summary>Safety limits for walking a live tree.</summary>
@@ -52,7 +54,11 @@ public sealed record LiveWalkLimits(int MaxElementsPerWindow = 5000, int MaxRows
 /// </summary>
 public static class LiveTreeWalker
 {
-    private readonly record struct Ctx(string[] Path, bool InRow, bool? RowsIdentifiable);
+    /// <summary>
+    /// Walk state for one element: <c>Path</c> is the ancestors' kinds, <c>InRow</c> is set below a data row,
+    /// and <c>Context</c> is the readable name of the nearest labelled container.
+    /// </summary>
+    private readonly record struct Ctx(string[] Path, bool InRow, bool? RowsIdentifiable, string? Context);
 
     private sealed class WalkState(ScreenScan screen, LiveWalkLimits limits)
     {
@@ -71,7 +77,7 @@ public static class LiveTreeWalker
     {
         var screen = new ScreenScan { Name = UniqueScreenName(window, usedNames), Origin = window.Name };
         var state = new WalkState(screen, limits);
-        Visit(window, new Ctx([], false, null), state, isRoot: true);
+        Visit(window, new Ctx([], false, null, null), state, isRoot: true);
 
         if (state.LimitHit)
             screen.Notes.Add($"Stopped after {limits.MaxElementsPerWindow} elements. Use --max-elements to look further.");
@@ -131,6 +137,11 @@ public static class LiveTreeWalker
         var kind = className ?? controlType;
         var path = (ctx.Path.Length >= 4 ? ctx.Path[^3..] : ctx.Path).Append(kind).ToArray();
 
+        // A named container labels the controls inside it. Rows hold data (order numbers, names), so nothing inside a row labels its contents.
+        var containerLabel = isRoot || isRow || ctx.InRow ? null
+            : name ?? (id is null || IdHeuristics.LooksGenerated(id) || IdHeuristics.IsTemplatePartId(id) ? null : id);
+        var childContext = containerLabel ?? ctx.Context;
+
         st.Screen.Elements.Add(new UiElementInfo
         {
             Screen = st.Screen.Name,
@@ -140,6 +151,8 @@ public static class LiveTreeWalker
             IdOrigin = id is null ? IdOrigin.None : IdHeuristics.LooksGenerated(id) ? IdOrigin.GeneratedLooking : IdOrigin.Unknown,
             Name = name,
             HasName = name is not null,
+            Hint = NullIfEmpty(el.HelpText),
+            Context = ctx.Context,
             IsInteractive = interactive,
             IsItemsHost = isItemsHost,
             InRepeatedTemplate = ctx.InRow,
@@ -163,7 +176,9 @@ public static class LiveTreeWalker
             }
 
             // Only data rows (not grid headers) mark their contents as repeated.
-            var childCtx = childIsRow ? new Ctx(path, true, rowsIdentifiable) : ctx with { Path = path };
+            var childCtx = childIsRow
+                ? new Ctx(path, true, rowsIdentifiable, childContext)
+                : ctx with { Path = path, Context = childContext };
             Visit(child, childCtx, st, isRoot: false);
         }
     }

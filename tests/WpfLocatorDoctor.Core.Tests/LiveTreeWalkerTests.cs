@@ -1,5 +1,6 @@
 using WpfLocatorDoctor.Core.Live;
 using WpfLocatorDoctor.Core.Model;
+using WpfLocatorDoctor.Core.Rules;
 using WpfLocatorDoctor.Core.Scoring;
 
 namespace WpfLocatorDoctor.Core.Tests;
@@ -15,6 +16,7 @@ public class LiveTreeWalkerTests
         public string? AutomationId { get; } = id;
         public string? Name { get; } = name;
         public string? ClassName { get; init; }
+        public string? HelpText { get; init; }
         public bool IsKeyboardFocusable { get; init; }
         public bool IsOffscreen { get; init; }
         public double Width { get; init; } = 100;
@@ -195,5 +197,33 @@ public class LiveTreeWalkerTests
         Assert.Equal(50, card.Overall.Checks.Single(c => c.Id == "coverage").Percent);
         var missing = Assert.Single(card.Findings, f => f.RuleId == "WT001");
         Assert.Contains("CancelButton", missing.Suggestion, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void Unlabelled_controls_take_their_container_and_tooltip_from_the_tree()
+    {
+        var screen = Walk(Window(
+            new Node("Pane", null, "System Tree") { Children = [new Node("Button") { HelpText = "Minimize the tree" }] },
+            new Node("Button", "Refresh") { HelpText = "Reload the list" }));
+
+        var inTree = Assert.Single(screen.Elements, e => e.Hint == "Minimize the tree");
+        Assert.Equal("System Tree", inTree.Context);
+        Assert.Equal("SystemTreeButton", IdHeuristics.SuggestId(inTree));
+
+        var refresh = Find(screen, "Refresh");
+        Assert.Null(refresh.Context);
+        Assert.Equal("Reload the list", refresh.Hint);
+    }
+
+    [Fact]
+    public void Rows_do_not_name_the_controls_inside_them()
+    {
+        var screen = Walk(Window(
+            new Node("DataGrid", "Orders")
+            {
+                Children = [new Node("DataItem", "Order1", "Order 1001") { Children = [new Node("Button", "DeleteButton")] }],
+            }));
+
+        Assert.Equal("Orders", Find(screen, "DeleteButton").Context);
     }
 }

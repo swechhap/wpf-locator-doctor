@@ -1,3 +1,5 @@
+using WpfLocatorDoctor.Core.Reporting;
+
 namespace WpfLocatorDoctor.Core.Model;
 
 /// <summary>Where an element's AutomationId value came from.</summary>
@@ -72,8 +74,14 @@ public sealed class UiElementInfo
     /// <summary>The x:Name, if any (source scan only). Useful when suggesting fixes.</summary>
     public string? XName { get; set; }
 
-    /// <summary>Extra text that hints at the element's purpose (e.g. its tooltip). Only used to suggest IDs.</summary>
+    /// <summary>Extra text that hints at the element's purpose (its tooltip or help text). Only used to suggest IDs and names.</summary>
     public string? Hint { get; set; }
+
+    /// <summary>
+    /// Live scan only: the readable name of the nearest labelled container, e.g. "System Tree" for a button inside that tab.
+    /// Used to describe the element and to suggest its ID. Null when no container has a usable label.
+    /// </summary>
+    public string? Context { get; set; }
 
     /// <summary>Short description for reports, e.g. Button "Save".</summary>
     public string Describe()
@@ -83,6 +91,10 @@ public sealed class UiElementInfo
                   : "";
         return $"{Kind}{label}";
     }
+
+    /// <summary>Describe() plus the container it sits in, e.g. Button "Save" in "Orders".</summary>
+    public string DescribeInContext() =>
+        string.IsNullOrWhiteSpace(Context) ? Describe() : $"{Describe()} in \"{Truncate(Context!, 40)}\"";
 
     private static string Truncate(string s, int max) => s.Length <= max ? s : s[..(max - 1)] + "…";
 }
@@ -107,6 +119,8 @@ public sealed class ScanResult
     /// <summary>Folder, exe or process that was scanned.</summary>
     public required string Target { get; init; }
     public List<ScreenScan> Screens { get; } = [];
+    /// <summary>Locators for the elements of the open windows (live scan only), written to the locator report.</summary>
+    public List<LocatorEntry> Locators { get; } = [];
     /// <summary>Custom-control problems found by reading C# code (source scan only).</summary>
     public List<CustomControlInfo> CustomControls { get; } = [];
     /// <summary>How many times each custom control class is used in XAML.</summary>

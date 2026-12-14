@@ -13,7 +13,24 @@ public sealed record Finding(
     string Screen,
     string? Element,
     SourceLocation? Location,
-    string? Suggestion);
+    string? Suggestion,
+    // How many identical findings this one stands for, e.g. the same control in every list row (see Scorer.MergeRepeats).
+    int Occurrences = 1);
+
+/// <summary>Counts over findings. A merged finding counts once per occurrence.</summary>
+public static class FindingCounts
+{
+    /// <summary>Number of problems, counting repeats.</summary>
+    public static int Problems(this IEnumerable<Finding> findings) => findings.Sum(f => f.Occurrences);
+
+    /// <summary>Number of problems of one severity, counting repeats.</summary>
+    public static int Problems(this IEnumerable<Finding> findings, Severity severity) =>
+        findings.Where(f => f.Severity == severity).Sum(f => f.Occurrences);
+
+    /// <summary>" (3 times)" for a finding that stands for several identical ones; empty otherwise.</summary>
+    public static string RepeatNote(this Finding finding) =>
+        finding.Occurrences > 1 ? $" ({finding.Occurrences} times)" : "";
+}
 
 /// <summary>Result of one check (for example "ID coverage") on one screen or on the whole app.</summary>
 public sealed class CheckResult

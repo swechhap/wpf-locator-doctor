@@ -35,7 +35,7 @@ public sealed record ScreenLine(string Name, string? File, double? Score, string
 
 public sealed record ProblemCounts(int Total, int High, int Medium, int Low);
 
-/// <summary>One problem with its fix. Severity is "high", "medium" or "low".</summary>
+/// <summary>One problem with its fix. Severity is "high", "medium" or "low". Occurrences counts identical problems shown as one line.</summary>
 public sealed record ProblemLine(
     string Rule,
     string Severity,
@@ -45,7 +45,8 @@ public sealed record ProblemLine(
     string? Element,
     string? File,
     int? Line,
-    string? Fix);
+    string? Fix,
+    int Occurrences = 1);
 
 public sealed record ProblemList(string Summary, int Total, int Shown, IReadOnlyList<ProblemLine> Problems);
 

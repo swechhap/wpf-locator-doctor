@@ -80,6 +80,8 @@ public static class Scorer
             var stats = Analyze(screen, scan.Mode, baselineIds, findings, out var stableIds);
             total.Add(stats);
 
+            // Identical findings (e.g. the same unnamed button in every list row) are shown once, with a count.
+            var merged = MergeRepeats(findings);
             var summary = Summarize(stats, baselineMeasured: baselineIds is not null);
             card.Screens.Add(new ScreenScore
             {
@@ -87,9 +89,9 @@ public static class Scorer
                 Origin = screen.Origin,
                 Summary = summary,
                 AutomationIds = stableIds,
-                FindingCount = findings.Count,
+                FindingCount = merged.Sum(f => f.Occurrences),
             });
-            card.Findings.AddRange(findings);
+            card.Findings.AddRange(merged);
         }
 
         card.Findings.AddRange(CustomControlFindings(scan));
@@ -112,6 +114,9 @@ public static class Scorer
         var s = new Stats();
         var elements = screen.Elements.Where(e => !IdHeuristics.IsTemplatePartId(e.AutomationId)).ToList();
         s.Elements = elements.Count;
+
+        // Every ID already on this screen, so a suggested ID never repeats one.
+        var taken = new HashSet<string>(elements.Where(e => e.AutomationId is not null).Select(e => e.AutomationId!), StringComparer.Ordinal);
 
         foreach (var e in elements)
         {
@@ -161,7 +166,7 @@ public static class Scorer
                 if (e.RowsIdentifiable == true) { s.ListsOk++; s.UniqOk++; }
             }
 
-            AddElementFindings(e, mode, findings);
+            AddElementFindings(e, mode, taken, findings);
         }
 
         // ---- uniqueness of IDs that appear once per screen (not inside row templates)
@@ -228,20 +233,23 @@ public static class Scorer
         return s;
     }
 
-    private static void AddElementFindings(UiElementInfo e, ScanMode mode, List<Finding> findings)
+    private static void AddElementFindings(UiElementInfo e, ScanMode mode, HashSet<string> taken, List<Finding> findings)
     {
         var hasId = !string.IsNullOrWhiteSpace(e.AutomationId);
-        var where = e.Describe();
+        var where = Where(e);
 
         if (e.IsInteractive && e.VisibleToAutomation && !hasId)
         {
+            // Each element gets its own suggestion, so two controls are never told to use the same ID.
+            // Template elements share one suggestion, so their identical findings merge into one.
             var suggested = IdHeuristics.SuggestId(e);
+            if (!e.InRepeatedTemplate) suggested = ClaimId(suggested, taken);
             var message = e.InRepeatedTemplate
                 ? $"{where} (inside a list row template) has no AutomationId."
                 : $"{where} has no AutomationId.";
             var suggestion = mode == ScanMode.Source
                 ? $"Add AutomationProperties.AutomationId=\"{suggested}\" to this element."
-                : $"Ask the developers to add AutomationProperties.AutomationId=\"{suggested}\" to this control.";
+                : $"Ask the developers to add AutomationProperties.AutomationId=\"{suggested}\" to the {where}.";
             findings.Add(new Finding(RuleBook.MissingId.Id, e.InRepeatedTemplate ? Severity.Medium : Severity.High,
                 RuleBook.MissingId.Title, message, e.Screen, where, e.Location, suggestion));
         }
@@ -285,8 +293,8 @@ public static class Scorer
                     "Edit" or "ComboBox" or "List" or "DataGrid" or "Tree" or "Slider" or "Document" =>
                         "Connect its label with AutomationProperties.LabeledBy=\"{Binding ElementName=TheLabel}\" (or Target on the Label), or add AutomationProperties.Name=\"…\".",
                     "Button" or "MenuItem" or "Hyperlink" =>
-                        $"Add AutomationProperties.Name=\"{(e.Hint is null ? "…" : e.Hint)}\" (icon-only controls have no text for tools to read).",
-                    _ => "Add AutomationProperties.Name=\"…\".",
+                        $"{NameSuggestion(e)} (icon-only controls have no text for tools to read).",
+                    _ => $"{NameSuggestion(e)}.",
                 }));
         }
 
@@ -311,6 +319,63 @@ public static class Scorer
                 $"{where} is a button but doesn't support click (Invoke), toggle or expand.", e.Screen, where, e.Location,
                 "Tests will have to use mouse clicks. Developers can fix this in the control's automation peer."));
         }
+    }
+
+    /// <summary>
+    /// Joins findings that are identical (same rule, screen, message, suggestion and location) into one.
+    /// <see cref="Finding.Occurrences"/> counts how many were joined. The first of each group keeps its place.
+    /// </summary>
+    internal static List<Finding> MergeRepeats(IEnumerable<Finding> findings)
+    {
+        var merged = new List<Finding>();
+        var positions = new Dictionary<(string RuleId, string Screen, string Message, string? Suggestion, SourceLocation? Location), int>();
+        foreach (var f in findings)
+        {
+            var key = (f.RuleId, f.Screen, f.Message, f.Suggestion, f.Location);
+            if (positions.TryGetValue(key, out var at))
+            {
+                merged[at] = merged[at] with { Occurrences = merged[at].Occurrences + f.Occurrences };
+                continue;
+            }
+
+            positions[key] = merged.Count;
+            merged.Add(f);
+        }
+        return merged;
+    }
+
+    /// <summary>Returns <paramref name="suggested"/>, or the first free variant ("SaveButton2") if it is taken on the screen. Marks the result as taken.</summary>
+    private static string ClaimId(string suggested, HashSet<string> taken)
+    {
+        var candidate = suggested;
+        for (var n = 2; !taken.Add(candidate); n++) candidate = $"{suggested}{n}";
+        return candidate;
+    }
+
+    /// <summary>
+    /// Names an element in a message: its kind, its own text or ID, and the container it sits in.
+    /// An element with no text or ID is also described by its tooltip, or by its place in the tree.
+    /// </summary>
+    private static string Where(UiElementInfo e)
+    {
+        var described = e.DescribeInContext();
+        if (!string.IsNullOrWhiteSpace(e.Name) || !string.IsNullOrWhiteSpace(e.AutomationId)) return described;
+        if (!string.IsNullOrWhiteSpace(e.Hint))
+        {
+            var tip = e.Hint.Trim();
+            var shown = tip.Length > 40 ? tip[..39] + "…" : tip;
+            return $"{described} (tooltip \"{shown}\")";
+        }
+        return string.IsNullOrWhiteSpace(e.Path) ? described : $"{described} at {e.Path}";
+    }
+
+    /// <summary>"Add AutomationProperties.Name=..." with a name taken from the tooltip or ID; "…" when no text can be derived.</summary>
+    private static string NameSuggestion(UiElementInfo e)
+    {
+        var name = IdHeuristics.SuggestName(e);
+        if (name is null) return "Add AutomationProperties.Name=\"…\"";
+        var escaped = name.Replace("\"", "&quot;", StringComparison.Ordinal);
+        return $"Add AutomationProperties.Name=\"{escaped}\"";
     }
 
     /// <summary>A tab strip's container rarely needs its own name; its tabs carry the labels.</summary>

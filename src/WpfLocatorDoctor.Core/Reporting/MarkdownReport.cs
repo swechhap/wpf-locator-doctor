@@ -21,9 +21,9 @@ public static partial class MarkdownReport
         ArgumentNullException.ThrowIfNull(card);
         var sb = new StringBuilder();
         var o = card.Overall;
-        var high = card.Findings.Count(f => f.Severity == Severity.High);
-        var medium = card.Findings.Count(f => f.Severity == Severity.Medium);
-        var low = card.Findings.Count(f => f.Severity == Severity.Low);
+        var high = card.Findings.Problems(Severity.High);
+        var medium = card.Findings.Problems(Severity.Medium);
+        var low = card.Findings.Problems(Severity.Low);
 
         sb.AppendLine("# WPF testability report");
         sb.AppendLine();
@@ -32,7 +32,7 @@ public static partial class MarkdownReport
         sb.AppendLine(Inv, $"- **Scanned:** `{card.Target}` ({(card.Mode == ScanMode.Source ? "XAML and C# source files" : "the running app")})");
         sb.AppendLine(Inv, $"- **Date:** {card.GeneratedAt.ToString("yyyy-MM-dd HH:mm", CultureInfo.InvariantCulture)} UTC");
         sb.AppendLine(Inv, $"- **Screens:** {card.Screens.Count} · **Controls a user interacts with:** {o.InteractiveCount}");
-        sb.AppendLine(Inv, $"- **Problems found:** {card.Findings.Count} ({high} high, {medium} medium, {low} low)");
+        sb.AppendLine(Inv, $"- **Problems found:** {card.Findings.Problems()} ({high} high, {medium} medium, {low} low)");
         if (card.BaselineFile is not null) sb.AppendLine(Inv, $"- **Compared with baseline:** `{card.BaselineFile}`");
         sb.AppendLine();
 
@@ -70,10 +70,10 @@ public static partial class MarkdownReport
             sb.AppendLine();
             sb.AppendLine("| Problem | How many | Why it matters |");
             sb.AppendLine("|---|---:|---|");
-            foreach (var g in card.Findings.GroupBy(f => f.RuleId).OrderByDescending(g => g.Count()).ThenBy(g => g.Key, StringComparer.Ordinal))
+            foreach (var g in card.Findings.GroupBy(f => f.RuleId).OrderByDescending(g => g.Problems()).ThenBy(g => g.Key, StringComparer.Ordinal))
             {
                 var rule = RuleBook.FindRule(g.Key);
-                sb.AppendLine(Inv, $"| {g.Key}: {Cell(rule?.Title ?? g.First().Title)} | {g.Count()} | {Cell(rule?.WhyItMatters ?? "")} |");
+                sb.AppendLine(Inv, $"| {g.Key}: {Cell(rule?.Title ?? g.First().Title)} | {g.Problems()} | {Cell(rule?.WhyItMatters ?? "")} |");
             }
             sb.AppendLine();
 
@@ -95,7 +95,7 @@ public static partial class MarkdownReport
                 foreach (var f in group)
                 {
                     var loc = f.Location is null || f.Location.Line == 0 ? "" : $" (`{f.Location}`)";
-                    sb.AppendLine(Inv, $"- **{f.Severity}: {f.Title}.** {f.Message}{loc}");
+                    sb.AppendLine(Inv, $"- **{f.Severity}: {f.Title}.** {f.Message}{f.RepeatNote()}{loc}");
                     if (!string.IsNullOrWhiteSpace(f.Suggestion))
                         sb.AppendLine(Inv, $"  - Fix: {FormatSuggestion(f.Suggestion!)}");
                 }

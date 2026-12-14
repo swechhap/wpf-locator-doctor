@@ -148,6 +148,7 @@ internal sealed class FlaUiApp(Application app, AutomationBase automation, bool 
                      lib.Element.AutomationId, lib.Element.Name, lib.Element.ClassName, lib.Element.ControlType,
                      lib.Element.FrameworkId, lib.Element.IsKeyboardFocusable, lib.Element.IsOffscreen,
                      lib.Element.BoundingRectangle, lib.Element.IsEnabled, lib.Element.IsPassword, lib.Element.RuntimeId,
+                     lib.Element.HelpText,
                      lib.Value.Value, lib.Toggle.ToggleState, lib.ExpandCollapse.ExpandCollapseState, lib.SelectionItem.IsSelected,
                  })
         {
@@ -178,6 +179,7 @@ internal sealed class FlaUiApp(Application app, AutomationBase automation, bool 
             IsEnabled = Safe(() => el.Properties.IsEnabled.ValueOrDefault, true),
             IsPassword = Safe(() => el.Properties.IsPassword.ValueOrDefault, false),
             RuntimeId = Safe(() => el.Properties.RuntimeId.ValueOrDefault is { Length: > 0 } ids ? string.Join('.', ids) : null, null),
+            HelpText = Safe(() => el.HelpText, null),
             Width = rect.Width,
             Height = rect.Height,
             Patterns = ReadPatterns(el),
@@ -362,5 +364,6 @@ internal sealed class FlaUiApp(Application app, AutomationBase automation, bool 
         public string? ExpandState { get; set; }
         public bool? IsSelected { get; set; }
         public string? RuntimeId { get; init; }
+        public string? HelpText { get; init; }
     }
 }

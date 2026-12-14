@@ -107,7 +107,7 @@ public static class ProjectDoctor
             ? $"No problems found{scope}."
             : $"{ProblemsSentence(Count(matches)).TrimEnd('.')}{scope}." +
               (shown.Count < matches.Count ? $" Showing the first {shown.Count} (most severe first); raise the limit to see more." : "");
-        return new ProblemList(summary, matches.Count, shown.Count, shown);
+        return new ProblemList(summary, matches.Problems(), shown.Count, shown);
     }
 
     // ------------------------------------------------------------------ fixes
@@ -307,10 +307,10 @@ public static class ProjectDoctor
     private static int ClampLimit(int limit) => limit < 1 ? DefaultLimit : Math.Min(limit, MaxLimit);
 
     private static ProblemCounts Count(List<Finding> findings) => new(
-        findings.Count,
-        findings.Count(f => f.Severity == Severity.High),
-        findings.Count(f => f.Severity == Severity.Medium),
-        findings.Count(f => f.Severity == Severity.Low));
+        findings.Problems(),
+        findings.Problems(Severity.High),
+        findings.Problems(Severity.Medium),
+        findings.Problems(Severity.Low));
 
     private static string ProblemsSentence(ProblemCounts c) => c.Total == 0
         ? "No problems found."
@@ -325,7 +325,8 @@ public static class ProjectDoctor
         f.Element,
         f.Location?.File,
         f.Location?.Line is > 0 ? f.Location.Line : null,
-        f.Suggestion);
+        f.Suggestion,
+        f.Occurrences);
 
     private static string Fmt(double? score) => score?.ToString("0.#", Inv) ?? "n/a";
 

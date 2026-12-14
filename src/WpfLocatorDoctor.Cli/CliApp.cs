@@ -22,6 +22,7 @@ internal sealed class CliApp(TextWriter stdout, TextWriter stderr)
 
     public const string JsonReportName = JsonReport.DefaultFileName;
     public const string MarkdownReportName = MarkdownReport.DefaultFileName;
+    public const string LocatorReportName = LocatorReport.DefaultFileName;
 
     public int Run(IReadOnlyList<string> args)
     {
@@ -137,6 +138,12 @@ internal sealed class CliApp(TextWriter stdout, TextWriter stderr)
 
         if (!o.Quiet) stdout.WriteLine(TextSummary.Render(card));
         stdout.WriteLine($"Full report: {Path.GetFullPath(mdPath)}");
+        if (scan.Mode == ScanMode.Live)
+        {
+            var locatorsPath = Path.Combine(o.OutDir, LocatorReportName);
+            File.WriteAllText(locatorsPath, LocatorReport.Render(scan.Locators, scan.Target));
+            stdout.WriteLine($"Element locators: {Path.GetFullPath(locatorsPath)}");
+        }
         stdout.WriteLine($"Data (use as --baseline next time): {Path.GetFullPath(jsonPath)}");
 
         if (o.MinScore is { } min && (card.Overall.Score ?? 0) < min)

@@ -47,6 +47,52 @@ public class HeuristicsAndReportTests
     }
 
     [Fact]
+    public void An_unlabelled_control_is_named_after_its_container()
+    {
+        var e = new UiElementInfo { Screen = "Orders", Kind = "Button", ControlType = "Button", Context = "System Tree" };
+        Assert.Equal("SystemTreeButton", IdHeuristics.SuggestId(e));
+    }
+
+    [Fact]
+    public void A_control_with_no_text_or_container_is_named_after_the_screen_title()
+    {
+        var e = new UiElementInfo { Screen = "Server 1 - localhost (8.0.0.4547)", Kind = "Button", ControlType = "Button" };
+        Assert.Equal("Server1Button", IdHeuristics.SuggestId(e));
+    }
+
+    [Fact]
+    public void A_tooltip_is_used_before_the_container()
+    {
+        var e = new UiElementInfo { Screen = "Orders", Kind = "Button", ControlType = "Button", Hint = "Refresh", Context = "System Tree" };
+        Assert.Equal("RefreshButton", IdHeuristics.SuggestId(e));
+    }
+
+    [Theory]
+    [InlineData("MinimizeWindowButton", "Minimize window")]
+    [InlineData("SaveButton", "Save")]
+    [InlineData("Button_3", null)]
+    [InlineData("PART_Thumb", null)]
+    public void The_name_suggestion_is_the_id_as_words(string id, string? expected)
+    {
+        var e = new UiElementInfo { Screen = "Orders", Kind = "Button", ControlType = "Button", AutomationId = id };
+        Assert.Equal(expected, IdHeuristics.SuggestName(e));
+    }
+
+    [Fact]
+    public void The_name_suggestion_prefers_the_tooltip()
+    {
+        var e = new UiElementInfo { Screen = "Orders", Kind = "Button", ControlType = "Button", AutomationId = "MinimizeWindowButton", Hint = "Minimise the window" };
+        Assert.Equal("Minimise the window", IdHeuristics.SuggestName(e));
+    }
+
+    [Theory]
+    [InlineData("Alpha Beta Gamma", 12, "AlphaBeta")]
+    [InlineData("Supercalifragilistic", 10, "Supercalif")]
+    [InlineData("1st place", 40, "Id1stPlace")]
+    public void Long_identifiers_stop_at_a_word_boundary(string text, int maxLength, string expected) =>
+        Assert.Equal(expected, IdHeuristics.ToPascalIdentifier(text, maxLength: maxLength));
+
+    [Fact]
     public void Json_report_round_trips()
     {
         var scan = new XamlSourceScanner().ScanText("""
@@ -99,5 +145,42 @@ public class HeuristicsAndReportTests
         };
         var text = TextSummary.Render(card);
         Assert.True(text.IndexOf("Bad", StringComparison.Ordinal) < text.IndexOf("Good", StringComparison.Ordinal));
+    }
+
+    [Fact]
+    public void Totals_count_each_repeated_problem_and_the_line_says_how_many()
+    {
+        var card = new Scorecard
+        {
+            Overall = new ScoreSummary { Score = 60, Grade = "C" },
+            Findings =
+            [
+                new Finding("WT001", Severity.High, "Missing AutomationId", "Button at DataGrid > Row has no AutomationId.", "Orders", null, null, "Add an ID.", 3),
+                new Finding("WT010", Severity.Medium, "Changed since baseline", "Cancel moved.", "Orders", null, null, null),
+            ],
+        };
+
+        var text = TextSummary.Render(card);
+        Assert.Contains("Problems: 4 (3 high, 1 medium, 0 low)", text, StringComparison.Ordinal);
+        Assert.Contains("(3 times)", text, StringComparison.Ordinal);
+
+        var md = MarkdownReport.Render(card);
+        Assert.Contains("**Problems found:** 4 (3 high, 1 medium, 0 low)", md, StringComparison.Ordinal);
+        Assert.Contains("(3 times)", md, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void Json_report_keeps_symbols_readable()
+    {
+        var card = new Scorecard
+        {
+            Overall = new ScoreSummary { Score = 60, Grade = "C" },
+            Findings = [new Finding("WT001", Severity.High, "Missing AutomationId", "Button at DataGrid > Row has no AutomationId.", "Orders", null, null, null)],
+        };
+
+        var json = JsonReport.Serialize(card);
+
+        Assert.Contains("DataGrid > Row", json, StringComparison.Ordinal);
+        Assert.DoesNotContain("\\u003E", json, StringComparison.Ordinal);
     }
 }

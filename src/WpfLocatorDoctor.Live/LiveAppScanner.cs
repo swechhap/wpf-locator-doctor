@@ -8,6 +8,7 @@ using FlaUI.UIA2;
 using FlaUI.UIA3;
 using WpfLocatorDoctor.Core.Live;
 using WpfLocatorDoctor.Core.Model;
+using WpfLocatorDoctor.Core.Reporting;
 
 namespace WpfLocatorDoctor.Live;
 
@@ -68,7 +69,7 @@ public sealed class LiveAppScanner
             var windows = app.GetAllTopLevelWindows(automation);
             var usedNames = new HashSet<string>(StringComparer.Ordinal);
             foreach (var window in windows)
-                result.Screens.Add(ScanWindow(window, automation, limits, usedNames));
+                result.Screens.Add(ScanWindow(window, automation, limits, usedNames, result.Locators));
 
             if (windows.Length == 0) result.Notes.Add("No windows were found for this process.");
             result.Notes.Add("Only windows that were open, and list rows that were on screen, were checked. Open other screens and scan again to cover them.");
@@ -107,7 +108,7 @@ public sealed class LiveAppScanner
             : (Application.Attach(options.Process!), false);
     }
 
-    private static ScreenScan ScanWindow(Window window, AutomationBase automation, LiveWalkLimits limits, ISet<string> usedNames)
+    private static ScreenScan ScanWindow(Window window, AutomationBase automation, LiveWalkLimits limits, ISet<string> usedNames, List<LocatorEntry> locators)
     {
         var lib = automation.PropertyLibrary;
         var patternChecks = FlaUiNode.PatternChecks(automation);
@@ -123,7 +124,7 @@ public sealed class LiveAppScanner
                  {
                      lib.Element.AutomationId, lib.Element.Name, lib.Element.ClassName, lib.Element.ControlType,
                      lib.Element.FrameworkId, lib.Element.IsKeyboardFocusable, lib.Element.IsOffscreen,
-                     lib.Element.BoundingRectangle,
+                     lib.Element.BoundingRectangle, lib.Element.HelpText,
                  })
         {
             cache.Add(p);
@@ -133,7 +134,11 @@ public sealed class LiveAppScanner
         using (cache.Activate())
         {
             var root = window.FindFirst(TreeScope.Element, TrueCondition.Default) ?? window;
-            return LiveTreeWalker.WalkWindow(new FlaUiNode(root, patternChecks), limits, usedNames);
+            var node = new FlaUiNode(root, patternChecks);
+            var screen = LiveTreeWalker.WalkWindow(node, limits, usedNames);
+            // Still inside the cache scope, so the locator search reads cached properties instead of calling UI Automation again.
+            locators.AddRange(LocatorReport.ForWindow(screen.Name, node));
+            return screen;
         }
     }
 
@@ -149,6 +154,7 @@ public sealed class LiveAppScanner
         public string? AutomationId => Safe(() => el.Properties.AutomationId.ValueOrDefault, null);
         public string? Name => Safe(() => el.Properties.Name.ValueOrDefault, null);
         public string? ClassName => Safe(() => el.Properties.ClassName.ValueOrDefault, null);
+        public string? HelpText => Safe(() => el.HelpText, null);
         public bool IsKeyboardFocusable => Safe(() => el.Properties.IsKeyboardFocusable.ValueOrDefault, false);
         public bool IsOffscreen => Safe(() => el.Properties.IsOffscreen.ValueOrDefault, false);
         public double Width => Rect.Width;

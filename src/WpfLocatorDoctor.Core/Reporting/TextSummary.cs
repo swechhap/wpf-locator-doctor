@@ -29,14 +29,14 @@ public static class TextSummary
             sb.AppendLine();
         }
 
-        var high = card.Findings.Count(f => f.Severity == Severity.High);
-        var medium = card.Findings.Count(f => f.Severity == Severity.Medium);
-        var low = card.Findings.Count(f => f.Severity == Severity.Low);
-        sb.AppendLine(Inv, $"Problems: {card.Findings.Count} ({high} high, {medium} medium, {low} low)");
+        var high = card.Findings.Problems(Severity.High);
+        var medium = card.Findings.Problems(Severity.Medium);
+        var low = card.Findings.Problems(Severity.Low);
+        sb.AppendLine(Inv, $"Problems: {card.Findings.Problems()} ({high} high, {medium} medium, {low} low)");
         foreach (var f in card.Findings.Take(maxFindings))
         {
             var loc = f.Location is null || f.Location.Line == 0 ? "" : $"  [{f.Location}]";
-            sb.AppendLine(Inv, $"  {f.Severity.ToString().ToUpperInvariant(),-6} {f.RuleId} {f.Message}{loc}");
+            sb.AppendLine(Inv, $"  {f.Severity.ToString().ToUpperInvariant(),-6} {f.RuleId} {f.Message}{f.RepeatNote()}{loc}");
         }
         if (card.Findings.Count > maxFindings)
             sb.AppendLine(Inv, $"  … and {card.Findings.Count - maxFindings} more in the full report.");

@@ -228,4 +228,69 @@ public class ScorerTests
         Assert.DoesNotContain(card.Findings, f => f.Message.Contains("PART_"));
         Assert.Equal(1, card.Overall.InteractiveCount);
     }
+
+    private static ScanResult LiveScreen(params UiElementInfo[] elements)
+    {
+        var live = new ScanResult { Mode = ScanMode.Live, Target = "app.exe" };
+        var screen = new ScreenScan { Name = "Orders" };
+        foreach (var e in elements) screen.Elements.Add(e);
+        live.Screens.Add(screen);
+        return live;
+    }
+
+    private static UiElementInfo LiveButton(string? hint = null, string? context = null, string path = "Window > Button") => new()
+    {
+        Screen = "Orders", Kind = "Button", ControlType = "Button", IsInteractive = true,
+        Patterns = ["Invoke"], Hint = hint, Context = context, Path = path,
+    };
+
+    [Fact]
+    public void Unlabelled_controls_are_described_by_their_container()
+    {
+        var card = Scorer.Evaluate(LiveScreen(LiveButton(context: "System Tree")));
+
+        var f = Assert.Single(card.Findings, x => x.RuleId == "WT001");
+        Assert.Contains("in \"System Tree\"", f.Message, StringComparison.Ordinal);
+        Assert.Contains("AutomationId=\"SystemTreeButton\"", f.Suggestion, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void A_tooltip_names_an_unlabelled_control_in_both_the_problem_and_the_name_fix()
+    {
+        var card = Scorer.Evaluate(LiveScreen(LiveButton(hint: "Minimise the window")));
+
+        var missingId = Assert.Single(card.Findings, x => x.RuleId == "WT001");
+        Assert.Contains("(tooltip \"Minimise the window\")", missingId.Message, StringComparison.Ordinal);
+
+        var missingName = Assert.Single(card.Findings, x => x.RuleId == "WT008");
+        Assert.Contains("AutomationProperties.Name=\"Minimise the window\"", missingName.Suggestion, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void Two_controls_with_the_same_text_get_different_suggested_ids()
+    {
+        var card = Scorer.Evaluate(LiveScreen(
+            LiveButton(hint: "Refresh", path: "Toolbar > Button"),
+            LiveButton(hint: "Refresh", path: "Footer > Button")));
+
+        var fixes = card.Findings.Where(f => f.RuleId == "WT001").Select(f => f.Suggestion!).ToList();
+        Assert.Single(fixes, s => s.Contains("AutomationId=\"RefreshButton\"", StringComparison.Ordinal));
+        Assert.Single(fixes, s => s.Contains("AutomationId=\"RefreshButton2\"", StringComparison.Ordinal));
+    }
+
+    [Fact]
+    public void Identical_problems_in_a_row_template_merge_and_count_each_row()
+    {
+        var rows = Enumerable.Range(0, 3).Select(_ => new UiElementInfo
+        {
+            Screen = "Orders", Kind = "Button", ControlType = "Button", IsInteractive = true,
+            InRepeatedTemplate = true, Patterns = ["Invoke"], Path = "DataGrid > Row",
+        }).ToArray();
+
+        var card = Scorer.Evaluate(LiveScreen(rows));
+
+        var merged = Assert.Single(card.Findings, x => x.RuleId == "WT001");
+        Assert.Equal(3, merged.Occurrences);
+        Assert.Equal(card.Findings.Sum(x => x.Occurrences), card.Screens.Single().FindingCount);
+    }
 }

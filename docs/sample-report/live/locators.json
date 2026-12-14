@@ -1,0 +1,3169 @@
+{
+  "tool": "wpf-locator-doctor",
+  "target": "samples/PracticeApp/bin/Release/net10.0-windows/PracticeApp.exe",
+  "generatedAt": "2026-12-14T01:29:48.2851113+00:00",
+  "elementCount": 70,
+  "withAutomationId": 25,
+  "elements": [
+    {
+      "screen": "OrdersWindow",
+      "element": "MenuBar \"System\" #SystemMenuBar",
+      "controlType": "MenuBar",
+      "automationId": "SystemMenuBar",
+      "name": "System",
+      "locators": [
+        {
+          "rank": 1,
+          "strength": "high",
+          "confidence": 0.95,
+          "description": "AutomationId=\"SystemMenuBar\" (window \"OrdersWindow\")",
+          "reason": "The AutomationId is unique on this window and looks meaningful. IDs don't change when the text, the language or the layout changes.",
+          "query": {
+            "automationId": "SystemMenuBar",
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindFirstDescendant(cf => cf.ByAutomationId(\"SystemMenuBar\"))",
+          "appium": "driver.FindElement(MobileBy.AccessibilityId(\"SystemMenuBar\"))"
+        },
+        {
+          "rank": 2,
+          "strength": "medium",
+          "confidence": 0.5,
+          "description": "Name=\"System\" + ControlType=MenuBar (window \"OrdersWindow\")",
+          "reason": "The name is the text the user sees, so this breaks if the wording changes or the app is translated.",
+          "query": {
+            "name": "System",
+            "controlType": "MenuBar",
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindFirstDescendant(cf => cf.ByName(\"System\").And(cf.ByControlType(ControlType.MenuBar)))",
+          "appium": "driver.FindElement(By.XPath(\"//MenuBar[@Name='System']\"))"
+        },
+        {
+          "rank": 3,
+          "strength": "low",
+          "confidence": 0.2,
+          "description": "ControlType=MenuBar, match #1 (window \"OrdersWindow\")",
+          "reason": "The 1st MenuBar on the window. Breaks as soon as a MenuBar is added, removed or moved. Use only as a last resort.",
+          "query": {
+            "controlType": "MenuBar",
+            "index": 1,
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindAllDescendants(cf => cf.ByControlType(ControlType.MenuBar))[0]",
+          "appium": "driver.FindElement(By.XPath(\"(//MenuBar)[1]\"))"
+        }
+      ]
+    },
+    {
+      "screen": "OrdersWindow",
+      "element": "MenuItem \"System\"",
+      "controlType": "MenuItem",
+      "name": "System",
+      "note": "Add an AutomationId",
+      "locators": [
+        {
+          "rank": 1,
+          "strength": "medium",
+          "confidence": 0.6,
+          "description": "inside \"SystemMenuBar\": Name=\"System\" + ControlType=MenuItem (window \"OrdersWindow\")",
+          "reason": "Looks inside \"SystemMenuBar\" (MenuBar) first, where this element's name is unique. The name is shown text, so it changes if the wording or language changes.",
+          "query": {
+            "name": "System",
+            "controlType": "MenuItem",
+            "within": "SystemMenuBar",
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindFirstDescendant(cf => cf.ByAutomationId(\"SystemMenuBar\")).FindFirstDescendant(cf => cf.ByName(\"System\").And(cf.ByControlType(ControlType.MenuItem)))",
+          "appium": "driver.FindElement(MobileBy.AccessibilityId(\"SystemMenuBar\")).FindElement(By.XPath(\".//MenuItem[@Name='System']\"))"
+        },
+        {
+          "rank": 2,
+          "strength": "medium",
+          "confidence": 0.5,
+          "description": "Name=\"System\" + ControlType=MenuItem (window \"OrdersWindow\")",
+          "reason": "The name is the text the user sees, so this breaks if the wording changes or the app is translated.",
+          "query": {
+            "name": "System",
+            "controlType": "MenuItem",
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindFirstDescendant(cf => cf.ByName(\"System\").And(cf.ByControlType(ControlType.MenuItem)))",
+          "appium": "driver.FindElement(By.XPath(\"//MenuItem[@Name='System']\"))"
+        },
+        {
+          "rank": 3,
+          "strength": "low",
+          "confidence": 0.2,
+          "description": "ControlType=MenuItem, match #1 (window \"OrdersWindow\")",
+          "reason": "The 1st MenuItem on the window. Breaks as soon as a MenuItem is added, removed or moved. Use only as a last resort.",
+          "query": {
+            "controlType": "MenuItem",
+            "index": 1,
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindAllDescendants(cf => cf.ByControlType(ControlType.MenuItem))[0]",
+          "appium": "driver.FindElement(By.XPath(\"(//MenuItem)[1]\"))"
+        }
+      ]
+    },
+    {
+      "screen": "OrdersWindow",
+      "element": "Button \"Minimize\" #Minimize-Restore",
+      "controlType": "Button",
+      "automationId": "Minimize-Restore",
+      "name": "Minimize",
+      "locators": [
+        {
+          "rank": 1,
+          "strength": "high",
+          "confidence": 0.95,
+          "description": "AutomationId=\"Minimize-Restore\" (window \"OrdersWindow\")",
+          "reason": "The AutomationId is unique on this window and looks meaningful. IDs don't change when the text, the language or the layout changes.",
+          "query": {
+            "automationId": "Minimize-Restore",
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindFirstDescendant(cf => cf.ByAutomationId(\"Minimize-Restore\"))",
+          "appium": "driver.FindElement(MobileBy.AccessibilityId(\"Minimize-Restore\"))"
+        },
+        {
+          "rank": 2,
+          "strength": "medium",
+          "confidence": 0.5,
+          "description": "Name=\"Minimize\" + ControlType=Button (window \"OrdersWindow\")",
+          "reason": "The name is the text the user sees, so this breaks if the wording changes or the app is translated.",
+          "query": {
+            "name": "Minimize",
+            "controlType": "Button",
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindFirstDescendant(cf => cf.ByName(\"Minimize\").And(cf.ByControlType(ControlType.Button)))",
+          "appium": "driver.FindElement(By.XPath(\"//Button[@Name='Minimize']\"))"
+        },
+        {
+          "rank": 3,
+          "strength": "low",
+          "confidence": 0.2,
+          "description": "ControlType=Button, match #1 (window \"OrdersWindow\")",
+          "reason": "The 1st Button on the window. Breaks as soon as a Button is added, removed or moved. Use only as a last resort.",
+          "query": {
+            "controlType": "Button",
+            "index": 1,
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindAllDescendants(cf => cf.ByControlType(ControlType.Button))[0]",
+          "appium": "driver.FindElement(By.XPath(\"(//Button)[1]\"))"
+        }
+      ]
+    },
+    {
+      "screen": "OrdersWindow",
+      "element": "Button \"Maximize\" #Maximize-Restore",
+      "controlType": "Button",
+      "automationId": "Maximize-Restore",
+      "name": "Maximize",
+      "locators": [
+        {
+          "rank": 1,
+          "strength": "high",
+          "confidence": 0.95,
+          "description": "AutomationId=\"Maximize-Restore\" (window \"OrdersWindow\")",
+          "reason": "The AutomationId is unique on this window and looks meaningful. IDs don't change when the text, the language or the layout changes.",
+          "query": {
+            "automationId": "Maximize-Restore",
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindFirstDescendant(cf => cf.ByAutomationId(\"Maximize-Restore\"))",
+          "appium": "driver.FindElement(MobileBy.AccessibilityId(\"Maximize-Restore\"))"
+        },
+        {
+          "rank": 2,
+          "strength": "medium",
+          "confidence": 0.5,
+          "description": "Name=\"Maximize\" + ControlType=Button (window \"OrdersWindow\")",
+          "reason": "The name is the text the user sees, so this breaks if the wording changes or the app is translated.",
+          "query": {
+            "name": "Maximize",
+            "controlType": "Button",
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindFirstDescendant(cf => cf.ByName(\"Maximize\").And(cf.ByControlType(ControlType.Button)))",
+          "appium": "driver.FindElement(By.XPath(\"//Button[@Name='Maximize']\"))"
+        },
+        {
+          "rank": 3,
+          "strength": "low",
+          "confidence": 0.2,
+          "description": "ControlType=Button, match #2 (window \"OrdersWindow\")",
+          "reason": "The 2nd Button on the window. Breaks as soon as a Button is added, removed or moved. Use only as a last resort.",
+          "query": {
+            "controlType": "Button",
+            "index": 2,
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindAllDescendants(cf => cf.ByControlType(ControlType.Button))[1]",
+          "appium": "driver.FindElement(By.XPath(\"(//Button)[2]\"))"
+        }
+      ]
+    },
+    {
+      "screen": "OrdersWindow",
+      "element": "Button \"Close\" #Close",
+      "controlType": "Button",
+      "automationId": "Close",
+      "name": "Close",
+      "locators": [
+        {
+          "rank": 1,
+          "strength": "high",
+          "confidence": 0.95,
+          "description": "AutomationId=\"Close\" (window \"OrdersWindow\")",
+          "reason": "The AutomationId is unique on this window and looks meaningful. IDs don't change when the text, the language or the layout changes.",
+          "query": {
+            "automationId": "Close",
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindFirstDescendant(cf => cf.ByAutomationId(\"Close\"))",
+          "appium": "driver.FindElement(MobileBy.AccessibilityId(\"Close\"))"
+        },
+        {
+          "rank": 2,
+          "strength": "medium",
+          "confidence": 0.5,
+          "description": "Name=\"Close\" + ControlType=Button (window \"OrdersWindow\")",
+          "reason": "The name is the text the user sees, so this breaks if the wording changes or the app is translated.",
+          "query": {
+            "name": "Close",
+            "controlType": "Button",
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindFirstDescendant(cf => cf.ByName(\"Close\").And(cf.ByControlType(ControlType.Button)))",
+          "appium": "driver.FindElement(By.XPath(\"//Button[@Name='Close']\"))"
+        },
+        {
+          "rank": 3,
+          "strength": "low",
+          "confidence": 0.2,
+          "description": "ControlType=Button, match #3 (window \"OrdersWindow\")",
+          "reason": "The 3rd Button on the window. Breaks as soon as a Button is added, removed or moved. Use only as a last resort.",
+          "query": {
+            "controlType": "Button",
+            "index": 3,
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindAllDescendants(cf => cf.ByControlType(ControlType.Button))[2]",
+          "appium": "driver.FindElement(By.XPath(\"(//Button)[3]\"))"
+        }
+      ]
+    },
+    {
+      "screen": "OrdersWindow",
+      "element": "MenuItem \"File\" #FileMenu",
+      "controlType": "MenuItem",
+      "automationId": "FileMenu",
+      "name": "File",
+      "locators": [
+        {
+          "rank": 1,
+          "strength": "high",
+          "confidence": 0.95,
+          "description": "AutomationId=\"FileMenu\" (window \"OrdersWindow\")",
+          "reason": "The AutomationId is unique on this window and looks meaningful. IDs don't change when the text, the language or the layout changes.",
+          "query": {
+            "automationId": "FileMenu",
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindFirstDescendant(cf => cf.ByAutomationId(\"FileMenu\"))",
+          "appium": "driver.FindElement(MobileBy.AccessibilityId(\"FileMenu\"))"
+        },
+        {
+          "rank": 2,
+          "strength": "medium",
+          "confidence": 0.5,
+          "description": "Name=\"File\" + ControlType=MenuItem (window \"OrdersWindow\")",
+          "reason": "The name is the text the user sees, so this breaks if the wording changes or the app is translated.",
+          "query": {
+            "name": "File",
+            "controlType": "MenuItem",
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindFirstDescendant(cf => cf.ByName(\"File\").And(cf.ByControlType(ControlType.MenuItem)))",
+          "appium": "driver.FindElement(By.XPath(\"//MenuItem[@Name='File']\"))"
+        },
+        {
+          "rank": 3,
+          "strength": "low",
+          "confidence": 0.2,
+          "description": "ControlType=MenuItem, match #2 (window \"OrdersWindow\")",
+          "reason": "The 2nd MenuItem on the window. Breaks as soon as a MenuItem is added, removed or moved. Use only as a last resort.",
+          "query": {
+            "controlType": "MenuItem",
+            "index": 2,
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindAllDescendants(cf => cf.ByControlType(ControlType.MenuItem))[1]",
+          "appium": "driver.FindElement(By.XPath(\"(//MenuItem)[2]\"))"
+        }
+      ]
+    },
+    {
+      "screen": "OrdersWindow",
+      "element": "Text \"_File\"",
+      "controlType": "Text",
+      "name": "_File",
+      "note": "Add an AutomationId",
+      "locators": [
+        {
+          "rank": 1,
+          "strength": "medium",
+          "confidence": 0.6,
+          "description": "inside \"FileMenu\": Name=\"_File\" + ControlType=Text (window \"OrdersWindow\")",
+          "reason": "Looks inside \"FileMenu\" (MenuItem) first, where this element's name is unique. The name is shown text, so it changes if the wording or language changes.",
+          "query": {
+            "name": "_File",
+            "controlType": "Text",
+            "within": "FileMenu",
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindFirstDescendant(cf => cf.ByAutomationId(\"FileMenu\")).FindFirstDescendant(cf => cf.ByName(\"_File\").And(cf.ByControlType(ControlType.Text)))",
+          "appium": "driver.FindElement(MobileBy.AccessibilityId(\"FileMenu\")).FindElement(By.XPath(\".//Text[@Name='_File']\"))"
+        },
+        {
+          "rank": 2,
+          "strength": "medium",
+          "confidence": 0.5,
+          "description": "Name=\"_File\" + ControlType=Text (window \"OrdersWindow\")",
+          "reason": "The name is the text the user sees, so this breaks if the wording changes or the app is translated.",
+          "query": {
+            "name": "_File",
+            "controlType": "Text",
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindFirstDescendant(cf => cf.ByName(\"_File\").And(cf.ByControlType(ControlType.Text)))",
+          "appium": "driver.FindElement(By.XPath(\"//Text[@Name='_File']\"))"
+        },
+        {
+          "rank": 3,
+          "strength": "low",
+          "confidence": 0.2,
+          "description": "ControlType=Text, match #1 (window \"OrdersWindow\")",
+          "reason": "The 1st Text on the window. Breaks as soon as a Text is added, removed or moved. Use only as a last resort.",
+          "query": {
+            "controlType": "Text",
+            "index": 1,
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindAllDescendants(cf => cf.ByControlType(ControlType.Text))[0]",
+          "appium": "driver.FindElement(By.XPath(\"(//Text)[1]\"))"
+        }
+      ]
+    },
+    {
+      "screen": "OrdersWindow",
+      "element": "Text \"Search:\"",
+      "controlType": "Text",
+      "name": "Search:",
+      "note": "Add an AutomationId",
+      "locators": [
+        {
+          "rank": 1,
+          "strength": "medium",
+          "confidence": 0.5,
+          "description": "Name=\"Search:\" + ControlType=Text (window \"OrdersWindow\")",
+          "reason": "The name is the text the user sees, so this breaks if the wording changes or the app is translated.",
+          "query": {
+            "name": "Search:",
+            "controlType": "Text",
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindFirstDescendant(cf => cf.ByName(\"Search:\").And(cf.ByControlType(ControlType.Text)))",
+          "appium": "driver.FindElement(By.XPath(\"//Text[@Name='Search:']\"))"
+        },
+        {
+          "rank": 2,
+          "strength": "low",
+          "confidence": 0.2,
+          "description": "ControlType=Text, match #2 (window \"OrdersWindow\")",
+          "reason": "The 2nd Text on the window. Breaks as soon as a Text is added, removed or moved. Use only as a last resort.",
+          "query": {
+            "controlType": "Text",
+            "index": 2,
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindAllDescendants(cf => cf.ByControlType(ControlType.Text))[1]",
+          "appium": "driver.FindElement(By.XPath(\"(//Text)[2]\"))"
+        }
+      ]
+    },
+    {
+      "screen": "OrdersWindow",
+      "element": "Text \"_Search:\"",
+      "controlType": "Text",
+      "name": "_Search:",
+      "note": "Add an AutomationId",
+      "locators": [
+        {
+          "rank": 1,
+          "strength": "medium",
+          "confidence": 0.5,
+          "description": "Name=\"_Search:\" + ControlType=Text (window \"OrdersWindow\")",
+          "reason": "The name is the text the user sees, so this breaks if the wording changes or the app is translated.",
+          "query": {
+            "name": "_Search:",
+            "controlType": "Text",
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindFirstDescendant(cf => cf.ByName(\"_Search:\").And(cf.ByControlType(ControlType.Text)))",
+          "appium": "driver.FindElement(By.XPath(\"//Text[@Name='_Search:']\"))"
+        },
+        {
+          "rank": 2,
+          "strength": "low",
+          "confidence": 0.2,
+          "description": "ControlType=Text, match #3 (window \"OrdersWindow\")",
+          "reason": "The 3rd Text on the window. Breaks as soon as a Text is added, removed or moved. Use only as a last resort.",
+          "query": {
+            "controlType": "Text",
+            "index": 3,
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindAllDescendants(cf => cf.ByControlType(ControlType.Text))[2]",
+          "appium": "driver.FindElement(By.XPath(\"(//Text)[3]\"))"
+        }
+      ]
+    },
+    {
+      "screen": "OrdersWindow",
+      "element": "Edit #SearchBox",
+      "controlType": "Edit",
+      "automationId": "SearchBox",
+      "locators": [
+        {
+          "rank": 1,
+          "strength": "high",
+          "confidence": 0.95,
+          "description": "AutomationId=\"SearchBox\" (window \"OrdersWindow\")",
+          "reason": "The AutomationId is unique on this window and looks meaningful. IDs don't change when the text, the language or the layout changes.",
+          "query": {
+            "automationId": "SearchBox",
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindFirstDescendant(cf => cf.ByAutomationId(\"SearchBox\"))",
+          "appium": "driver.FindElement(MobileBy.AccessibilityId(\"SearchBox\"))"
+        },
+        {
+          "rank": 2,
+          "strength": "low",
+          "confidence": 0.2,
+          "description": "ControlType=Edit, match #1 (window \"OrdersWindow\")",
+          "reason": "The 1st Edit on the window. Breaks as soon as a Edit is added, removed or moved. Use only as a last resort.",
+          "query": {
+            "controlType": "Edit",
+            "index": 1,
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindAllDescendants(cf => cf.ByControlType(ControlType.Edit))[0]",
+          "appium": "driver.FindElement(By.XPath(\"(//Edit)[1]\"))"
+        }
+      ]
+    },
+    {
+      "screen": "OrdersWindow",
+      "element": "Button \"Search\" #SearchButton",
+      "controlType": "Button",
+      "automationId": "SearchButton",
+      "name": "Search",
+      "locators": [
+        {
+          "rank": 1,
+          "strength": "high",
+          "confidence": 0.95,
+          "description": "AutomationId=\"SearchButton\" (window \"OrdersWindow\")",
+          "reason": "The AutomationId is unique on this window and looks meaningful. IDs don't change when the text, the language or the layout changes.",
+          "query": {
+            "automationId": "SearchButton",
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindFirstDescendant(cf => cf.ByAutomationId(\"SearchButton\"))",
+          "appium": "driver.FindElement(MobileBy.AccessibilityId(\"SearchButton\"))"
+        },
+        {
+          "rank": 2,
+          "strength": "medium",
+          "confidence": 0.5,
+          "description": "Name=\"Search\" + ControlType=Button (window \"OrdersWindow\")",
+          "reason": "The name is the text the user sees, so this breaks if the wording changes or the app is translated.",
+          "query": {
+            "name": "Search",
+            "controlType": "Button",
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindFirstDescendant(cf => cf.ByName(\"Search\").And(cf.ByControlType(ControlType.Button)))",
+          "appium": "driver.FindElement(By.XPath(\"//Button[@Name='Search']\"))"
+        },
+        {
+          "rank": 3,
+          "strength": "low",
+          "confidence": 0.2,
+          "description": "ControlType=Button, match #4 (window \"OrdersWindow\")",
+          "reason": "The 4th Button on the window. Breaks as soon as a Button is added, removed or moved. Use only as a last resort.",
+          "query": {
+            "controlType": "Button",
+            "index": 4,
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindAllDescendants(cf => cf.ByControlType(ControlType.Button))[3]",
+          "appium": "driver.FindElement(By.XPath(\"(//Button)[4]\"))"
+        }
+      ]
+    },
+    {
+      "screen": "OrdersWindow",
+      "element": "Button \"Clear\" #Button_1",
+      "controlType": "Button",
+      "automationId": "Button_1",
+      "name": "Clear",
+      "note": "Generated-looking ID, may change",
+      "locators": [
+        {
+          "rank": 1,
+          "strength": "medium",
+          "confidence": 0.5,
+          "description": "Name=\"Clear\" + ControlType=Button (window \"OrdersWindow\")",
+          "reason": "The name is the text the user sees, so this breaks if the wording changes or the app is translated.",
+          "query": {
+            "name": "Clear",
+            "controlType": "Button",
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindFirstDescendant(cf => cf.ByName(\"Clear\").And(cf.ByControlType(ControlType.Button)))",
+          "appium": "driver.FindElement(By.XPath(\"//Button[@Name='Clear']\"))"
+        },
+        {
+          "rank": 2,
+          "strength": "low",
+          "confidence": 0.4,
+          "description": "AutomationId=\"Button_1\" (window \"OrdersWindow\")",
+          "reason": "Unique now, but \"Button_1\" looks machine-made (for example generated by a translation tool), so it may change in the next build.",
+          "query": {
+            "automationId": "Button_1",
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindFirstDescendant(cf => cf.ByAutomationId(\"Button_1\"))",
+          "appium": "driver.FindElement(MobileBy.AccessibilityId(\"Button_1\"))"
+        },
+        {
+          "rank": 3,
+          "strength": "low",
+          "confidence": 0.2,
+          "description": "ControlType=Button, match #5 (window \"OrdersWindow\")",
+          "reason": "The 5th Button on the window. Breaks as soon as a Button is added, removed or moved. Use only as a last resort.",
+          "query": {
+            "controlType": "Button",
+            "index": 5,
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindAllDescendants(cf => cf.ByControlType(ControlType.Button))[4]",
+          "appium": "driver.FindElement(By.XPath(\"(//Button)[5]\"))"
+        }
+      ]
+    },
+    {
+      "screen": "OrdersWindow",
+      "element": "Button",
+      "controlType": "Button",
+      "note": "Add an AutomationId",
+      "locators": [
+        {
+          "rank": 1,
+          "strength": "low",
+          "confidence": 0.2,
+          "description": "ControlType=Button, match #6 (window \"OrdersWindow\")",
+          "reason": "The 6th Button on the window. Breaks as soon as a Button is added, removed or moved. Use only as a last resort.",
+          "query": {
+            "controlType": "Button",
+            "index": 6,
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindAllDescendants(cf => cf.ByControlType(ControlType.Button))[5]",
+          "appium": "driver.FindElement(By.XPath(\"(//Button)[6]\"))"
+        }
+      ]
+    },
+    {
+      "screen": "OrdersWindow",
+      "element": "ComboBox",
+      "controlType": "ComboBox",
+      "note": "Add an AutomationId",
+      "locators": [
+        {
+          "rank": 1,
+          "strength": "low",
+          "confidence": 0.2,
+          "description": "ControlType=ComboBox, match #1 (window \"OrdersWindow\")",
+          "reason": "The 1st ComboBox on the window. Breaks as soon as a ComboBox is added, removed or moved. Use only as a last resort.",
+          "query": {
+            "controlType": "ComboBox",
+            "index": 1,
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindAllDescendants(cf => cf.ByControlType(ControlType.ComboBox))[0]",
+          "appium": "driver.FindElement(By.XPath(\"(//ComboBox)[1]\"))"
+        }
+      ]
+    },
+    {
+      "screen": "OrdersWindow",
+      "element": "CheckBox \"Only my orders\" #OnlyMineCheckBox",
+      "controlType": "CheckBox",
+      "automationId": "OnlyMineCheckBox",
+      "name": "Only my orders",
+      "locators": [
+        {
+          "rank": 1,
+          "strength": "high",
+          "confidence": 0.95,
+          "description": "AutomationId=\"OnlyMineCheckBox\" (window \"OrdersWindow\")",
+          "reason": "The AutomationId is unique on this window and looks meaningful. IDs don't change when the text, the language or the layout changes.",
+          "query": {
+            "automationId": "OnlyMineCheckBox",
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindFirstDescendant(cf => cf.ByAutomationId(\"OnlyMineCheckBox\"))",
+          "appium": "driver.FindElement(MobileBy.AccessibilityId(\"OnlyMineCheckBox\"))"
+        },
+        {
+          "rank": 2,
+          "strength": "medium",
+          "confidence": 0.5,
+          "description": "Name=\"Only my orders\" + ControlType=CheckBox (window \"OrdersWindow\")",
+          "reason": "The name is the text the user sees, so this breaks if the wording changes or the app is translated.",
+          "query": {
+            "name": "Only my orders",
+            "controlType": "CheckBox",
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindFirstDescendant(cf => cf.ByName(\"Only my orders\").And(cf.ByControlType(ControlType.CheckBox)))",
+          "appium": "driver.FindElement(By.XPath(\"//CheckBox[@Name='Only my orders']\"))"
+        },
+        {
+          "rank": 3,
+          "strength": "low",
+          "confidence": 0.2,
+          "description": "ControlType=CheckBox, match #1 (window \"OrdersWindow\")",
+          "reason": "The 1st CheckBox on the window. Breaks as soon as a CheckBox is added, removed or moved. Use only as a last resort.",
+          "query": {
+            "controlType": "CheckBox",
+            "index": 1,
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindAllDescendants(cf => cf.ByControlType(ControlType.CheckBox))[0]",
+          "appium": "driver.FindElement(By.XPath(\"(//CheckBox)[1]\"))"
+        }
+      ]
+    },
+    {
+      "screen": "OrdersWindow",
+      "element": "Button \"Delete\" #ActionButton",
+      "controlType": "Button",
+      "automationId": "ActionButton",
+      "name": "Delete",
+      "note": "ID is used more than once, give it a unique one",
+      "locators": [
+        {
+          "rank": 1,
+          "strength": "medium",
+          "confidence": 0.5,
+          "description": "Name=\"Delete\" + ControlType=Button (window \"OrdersWindow\")",
+          "reason": "The name is the text the user sees, so this breaks if the wording changes or the app is translated.",
+          "query": {
+            "name": "Delete",
+            "controlType": "Button",
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindFirstDescendant(cf => cf.ByName(\"Delete\").And(cf.ByControlType(ControlType.Button)))",
+          "appium": "driver.FindElement(By.XPath(\"//Button[@Name='Delete']\"))"
+        },
+        {
+          "rank": 2,
+          "strength": "low",
+          "confidence": 0.2,
+          "description": "ControlType=Button, match #7 (window \"OrdersWindow\")",
+          "reason": "The 7th Button on the window. Breaks as soon as a Button is added, removed or moved. Use only as a last resort.",
+          "query": {
+            "controlType": "Button",
+            "index": 7,
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindAllDescendants(cf => cf.ByControlType(ControlType.Button))[6]",
+          "appium": "driver.FindElement(By.XPath(\"(//Button)[7]\"))"
+        }
+      ]
+    },
+    {
+      "screen": "OrdersWindow",
+      "element": "Button \"Export\" #ActionButton",
+      "controlType": "Button",
+      "automationId": "ActionButton",
+      "name": "Export",
+      "note": "ID is used more than once, give it a unique one",
+      "locators": [
+        {
+          "rank": 1,
+          "strength": "medium",
+          "confidence": 0.5,
+          "description": "Name=\"Export\" + ControlType=Button (window \"OrdersWindow\")",
+          "reason": "The name is the text the user sees, so this breaks if the wording changes or the app is translated.",
+          "query": {
+            "name": "Export",
+            "controlType": "Button",
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindFirstDescendant(cf => cf.ByName(\"Export\").And(cf.ByControlType(ControlType.Button)))",
+          "appium": "driver.FindElement(By.XPath(\"//Button[@Name='Export']\"))"
+        },
+        {
+          "rank": 2,
+          "strength": "low",
+          "confidence": 0.2,
+          "description": "ControlType=Button, match #8 (window \"OrdersWindow\")",
+          "reason": "The 8th Button on the window. Breaks as soon as a Button is added, removed or moved. Use only as a last resort.",
+          "query": {
+            "controlType": "Button",
+            "index": 8,
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindAllDescendants(cf => cf.ByControlType(ControlType.Button))[7]",
+          "appium": "driver.FindElement(By.XPath(\"(//Button)[8]\"))"
+        }
+      ]
+    },
+    {
+      "screen": "OrdersWindow",
+      "element": "Button \"Save\" #SaveButton",
+      "controlType": "Button",
+      "automationId": "SaveButton",
+      "name": "Save",
+      "locators": [
+        {
+          "rank": 1,
+          "strength": "high",
+          "confidence": 0.95,
+          "description": "AutomationId=\"SaveButton\" (window \"OrdersWindow\")",
+          "reason": "The AutomationId is unique on this window and looks meaningful. IDs don't change when the text, the language or the layout changes.",
+          "query": {
+            "automationId": "SaveButton",
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindFirstDescendant(cf => cf.ByAutomationId(\"SaveButton\"))",
+          "appium": "driver.FindElement(MobileBy.AccessibilityId(\"SaveButton\"))"
+        },
+        {
+          "rank": 2,
+          "strength": "medium",
+          "confidence": 0.5,
+          "description": "Name=\"Save\" + ControlType=Button (window \"OrdersWindow\")",
+          "reason": "The name is the text the user sees, so this breaks if the wording changes or the app is translated.",
+          "query": {
+            "name": "Save",
+            "controlType": "Button",
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindFirstDescendant(cf => cf.ByName(\"Save\").And(cf.ByControlType(ControlType.Button)))",
+          "appium": "driver.FindElement(By.XPath(\"//Button[@Name='Save']\"))"
+        },
+        {
+          "rank": 3,
+          "strength": "low",
+          "confidence": 0.2,
+          "description": "ControlType=Button, match #9 (window \"OrdersWindow\")",
+          "reason": "The 9th Button on the window. Breaks as soon as a Button is added, removed or moved. Use only as a last resort.",
+          "query": {
+            "controlType": "Button",
+            "index": 9,
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindAllDescendants(cf => cf.ByControlType(ControlType.Button))[8]",
+          "appium": "driver.FindElement(By.XPath(\"(//Button)[9]\"))"
+        }
+      ]
+    },
+    {
+      "screen": "OrdersWindow",
+      "element": "List \"Recent orders\" #OrdersList",
+      "controlType": "List",
+      "automationId": "OrdersList",
+      "name": "Recent orders",
+      "locators": [
+        {
+          "rank": 1,
+          "strength": "high",
+          "confidence": 0.95,
+          "description": "AutomationId=\"OrdersList\" (window \"OrdersWindow\")",
+          "reason": "The AutomationId is unique on this window and looks meaningful. IDs don't change when the text, the language or the layout changes.",
+          "query": {
+            "automationId": "OrdersList",
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindFirstDescendant(cf => cf.ByAutomationId(\"OrdersList\"))",
+          "appium": "driver.FindElement(MobileBy.AccessibilityId(\"OrdersList\"))"
+        },
+        {
+          "rank": 2,
+          "strength": "medium",
+          "confidence": 0.5,
+          "description": "Name=\"Recent orders\" + ControlType=List (window \"OrdersWindow\")",
+          "reason": "The name is the text the user sees, so this breaks if the wording changes or the app is translated.",
+          "query": {
+            "name": "Recent orders",
+            "controlType": "List",
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindFirstDescendant(cf => cf.ByName(\"Recent orders\").And(cf.ByControlType(ControlType.List)))",
+          "appium": "driver.FindElement(By.XPath(\"//List[@Name='Recent orders']\"))"
+        },
+        {
+          "rank": 3,
+          "strength": "low",
+          "confidence": 0.2,
+          "description": "ControlType=List, match #1 (window \"OrdersWindow\")",
+          "reason": "The 1st List on the window. Breaks as soon as a List is added, removed or moved. Use only as a last resort.",
+          "query": {
+            "controlType": "List",
+            "index": 1,
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindAllDescendants(cf => cf.ByControlType(ControlType.List))[0]",
+          "appium": "driver.FindElement(By.XPath(\"(//List)[1]\"))"
+        }
+      ]
+    },
+    {
+      "screen": "OrdersWindow",
+      "element": "ListItem \"Order { OrderNumber = SO-1001, Customer = Contoso }\"",
+      "controlType": "ListItem",
+      "name": "Order { OrderNumber = SO-1001, Customer = Contoso }",
+      "note": "Add an AutomationId",
+      "locators": [
+        {
+          "rank": 1,
+          "strength": "medium",
+          "confidence": 0.6,
+          "description": "inside \"OrdersList\": Name=\"Order { OrderNumber = SO-1001, Customer = Contoso }\" + ControlType=ListItem (window \"OrdersWindow\")",
+          "reason": "Looks inside \"OrdersList\" (List) first, where this element's name is unique. The name is shown text, so it changes if the wording or language changes.",
+          "query": {
+            "name": "Order { OrderNumber = SO-1001, Customer = Contoso }",
+            "controlType": "ListItem",
+            "within": "OrdersList",
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindFirstDescendant(cf => cf.ByAutomationId(\"OrdersList\")).FindFirstDescendant(cf => cf.ByName(\"Order { OrderNumber = SO-1001, Customer = Contoso }\").And(cf.ByControlType(ControlType.ListItem)))",
+          "appium": "driver.FindElement(MobileBy.AccessibilityId(\"OrdersList\")).FindElement(By.XPath(\".//ListItem[@Name='Order { OrderNumber = SO-1001, Customer = Contoso }']\"))"
+        },
+        {
+          "rank": 2,
+          "strength": "medium",
+          "confidence": 0.5,
+          "description": "Name=\"Order { OrderNumber = SO-1001, Customer = Contoso }\" + ControlType=ListItem (window \"OrdersWindow\")",
+          "reason": "The name is the text the user sees, so this breaks if the wording changes or the app is translated.",
+          "query": {
+            "name": "Order { OrderNumber = SO-1001, Customer = Contoso }",
+            "controlType": "ListItem",
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindFirstDescendant(cf => cf.ByName(\"Order { OrderNumber = SO-1001, Customer = Contoso }\").And(cf.ByControlType(ControlType.ListItem)))",
+          "appium": "driver.FindElement(By.XPath(\"//ListItem[@Name='Order { OrderNumber = SO-1001, Customer = Contoso }']\"))"
+        },
+        {
+          "rank": 3,
+          "strength": "low",
+          "confidence": 0.2,
+          "description": "ControlType=ListItem, match #1 (window \"OrdersWindow\")",
+          "reason": "The 1st ListItem on the window. Breaks as soon as a ListItem is added, removed or moved. Use only as a last resort.",
+          "query": {
+            "controlType": "ListItem",
+            "index": 1,
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindAllDescendants(cf => cf.ByControlType(ControlType.ListItem))[0]",
+          "appium": "driver.FindElement(By.XPath(\"(//ListItem)[1]\"))"
+        }
+      ]
+    },
+    {
+      "screen": "OrdersWindow",
+      "element": "Button \"Remove\" #RemoveButton",
+      "controlType": "Button",
+      "automationId": "RemoveButton",
+      "name": "Remove",
+      "note": "ID is used more than once, give it a unique one",
+      "locators": [
+        {
+          "rank": 1,
+          "strength": "low",
+          "confidence": 0.2,
+          "description": "ControlType=Button, match #10 (window \"OrdersWindow\")",
+          "reason": "The 10th Button on the window. Breaks as soon as a Button is added, removed or moved. Use only as a last resort.",
+          "query": {
+            "controlType": "Button",
+            "index": 10,
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindAllDescendants(cf => cf.ByControlType(ControlType.Button))[9]",
+          "appium": "driver.FindElement(By.XPath(\"(//Button)[10]\"))"
+        }
+      ]
+    },
+    {
+      "screen": "OrdersWindow",
+      "element": "Text \"SO-1001\"",
+      "controlType": "Text",
+      "name": "SO-1001",
+      "note": "Add an AutomationId",
+      "locators": [
+        {
+          "rank": 1,
+          "strength": "medium",
+          "confidence": 0.6,
+          "description": "inside \"OrdersList\": Name=\"SO-1001\" + ControlType=Text (window \"OrdersWindow\")",
+          "reason": "Looks inside \"OrdersList\" (List) first, where this element's name is unique. The name is shown text, so it changes if the wording or language changes.",
+          "query": {
+            "name": "SO-1001",
+            "controlType": "Text",
+            "within": "OrdersList",
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindFirstDescendant(cf => cf.ByAutomationId(\"OrdersList\")).FindFirstDescendant(cf => cf.ByName(\"SO-1001\").And(cf.ByControlType(ControlType.Text)))",
+          "appium": "driver.FindElement(MobileBy.AccessibilityId(\"OrdersList\")).FindElement(By.XPath(\".//Text[@Name='SO-1001']\"))"
+        },
+        {
+          "rank": 2,
+          "strength": "low",
+          "confidence": 0.2,
+          "description": "ControlType=Text, match #11 (window \"OrdersWindow\")",
+          "reason": "The 11th Text on the window. Breaks as soon as a Text is added, removed or moved. Use only as a last resort.",
+          "query": {
+            "controlType": "Text",
+            "index": 11,
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindAllDescendants(cf => cf.ByControlType(ControlType.Text))[10]",
+          "appium": "driver.FindElement(By.XPath(\"(//Text)[11]\"))"
+        }
+      ]
+    },
+    {
+      "screen": "OrdersWindow",
+      "element": "ListItem \"Order { OrderNumber = SO-1002, Customer = Fabrikam }\"",
+      "controlType": "ListItem",
+      "name": "Order { OrderNumber = SO-1002, Customer = Fabrikam }",
+      "note": "Add an AutomationId",
+      "locators": [
+        {
+          "rank": 1,
+          "strength": "medium",
+          "confidence": 0.6,
+          "description": "inside \"OrdersList\": Name=\"Order { OrderNumber = SO-1002, Customer = Fabrikam }\" + ControlType=ListItem (window \"OrdersWindow\")",
+          "reason": "Looks inside \"OrdersList\" (List) first, where this element's name is unique. The name is shown text, so it changes if the wording or language changes.",
+          "query": {
+            "name": "Order { OrderNumber = SO-1002, Customer = Fabrikam }",
+            "controlType": "ListItem",
+            "within": "OrdersList",
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindFirstDescendant(cf => cf.ByAutomationId(\"OrdersList\")).FindFirstDescendant(cf => cf.ByName(\"Order { OrderNumber = SO-1002, Customer = Fabrikam }\").And(cf.ByControlType(ControlType.ListItem)))",
+          "appium": "driver.FindElement(MobileBy.AccessibilityId(\"OrdersList\")).FindElement(By.XPath(\".//ListItem[@Name='Order { OrderNumber = SO-1002, Customer = Fabrikam }']\"))"
+        },
+        {
+          "rank": 2,
+          "strength": "medium",
+          "confidence": 0.5,
+          "description": "Name=\"Order { OrderNumber = SO-1002, Customer = Fabrikam }\" + ControlType=ListItem (window \"OrdersWindow\")",
+          "reason": "The name is the text the user sees, so this breaks if the wording changes or the app is translated.",
+          "query": {
+            "name": "Order { OrderNumber = SO-1002, Customer = Fabrikam }",
+            "controlType": "ListItem",
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindFirstDescendant(cf => cf.ByName(\"Order { OrderNumber = SO-1002, Customer = Fabrikam }\").And(cf.ByControlType(ControlType.ListItem)))",
+          "appium": "driver.FindElement(By.XPath(\"//ListItem[@Name='Order { OrderNumber = SO-1002, Customer = Fabrikam }']\"))"
+        },
+        {
+          "rank": 3,
+          "strength": "low",
+          "confidence": 0.2,
+          "description": "ControlType=ListItem, match #2 (window \"OrdersWindow\")",
+          "reason": "The 2nd ListItem on the window. Breaks as soon as a ListItem is added, removed or moved. Use only as a last resort.",
+          "query": {
+            "controlType": "ListItem",
+            "index": 2,
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindAllDescendants(cf => cf.ByControlType(ControlType.ListItem))[1]",
+          "appium": "driver.FindElement(By.XPath(\"(//ListItem)[2]\"))"
+        }
+      ]
+    },
+    {
+      "screen": "OrdersWindow",
+      "element": "Button \"Remove\" #RemoveButton",
+      "controlType": "Button",
+      "automationId": "RemoveButton",
+      "name": "Remove",
+      "note": "ID is used more than once, give it a unique one",
+      "locators": [
+        {
+          "rank": 1,
+          "strength": "low",
+          "confidence": 0.2,
+          "description": "ControlType=Button, match #11 (window \"OrdersWindow\")",
+          "reason": "The 11th Button on the window. Breaks as soon as a Button is added, removed or moved. Use only as a last resort.",
+          "query": {
+            "controlType": "Button",
+            "index": 11,
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindAllDescendants(cf => cf.ByControlType(ControlType.Button))[10]",
+          "appium": "driver.FindElement(By.XPath(\"(//Button)[11]\"))"
+        }
+      ]
+    },
+    {
+      "screen": "OrdersWindow",
+      "element": "Text \"SO-1002\"",
+      "controlType": "Text",
+      "name": "SO-1002",
+      "note": "Add an AutomationId",
+      "locators": [
+        {
+          "rank": 1,
+          "strength": "medium",
+          "confidence": 0.6,
+          "description": "inside \"OrdersList\": Name=\"SO-1002\" + ControlType=Text (window \"OrdersWindow\")",
+          "reason": "Looks inside \"OrdersList\" (List) first, where this element's name is unique. The name is shown text, so it changes if the wording or language changes.",
+          "query": {
+            "name": "SO-1002",
+            "controlType": "Text",
+            "within": "OrdersList",
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindFirstDescendant(cf => cf.ByAutomationId(\"OrdersList\")).FindFirstDescendant(cf => cf.ByName(\"SO-1002\").And(cf.ByControlType(ControlType.Text)))",
+          "appium": "driver.FindElement(MobileBy.AccessibilityId(\"OrdersList\")).FindElement(By.XPath(\".//Text[@Name='SO-1002']\"))"
+        },
+        {
+          "rank": 2,
+          "strength": "low",
+          "confidence": 0.2,
+          "description": "ControlType=Text, match #13 (window \"OrdersWindow\")",
+          "reason": "The 13th Text on the window. Breaks as soon as a Text is added, removed or moved. Use only as a last resort.",
+          "query": {
+            "controlType": "Text",
+            "index": 13,
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindAllDescendants(cf => cf.ByControlType(ControlType.Text))[12]",
+          "appium": "driver.FindElement(By.XPath(\"(//Text)[13]\"))"
+        }
+      ]
+    },
+    {
+      "screen": "OrdersWindow",
+      "element": "ListItem \"Order { OrderNumber = SO-1003, Customer = Northwind }\"",
+      "controlType": "ListItem",
+      "name": "Order { OrderNumber = SO-1003, Customer = Northwind }",
+      "note": "Add an AutomationId",
+      "locators": [
+        {
+          "rank": 1,
+          "strength": "medium",
+          "confidence": 0.6,
+          "description": "inside \"OrdersList\": Name=\"Order { OrderNumber = SO-1003, Customer = Northwind }\" + ControlType=ListItem (window \"OrdersWindow\")",
+          "reason": "Looks inside \"OrdersList\" (List) first, where this element's name is unique. The name is shown text, so it changes if the wording or language changes.",
+          "query": {
+            "name": "Order { OrderNumber = SO-1003, Customer = Northwind }",
+            "controlType": "ListItem",
+            "within": "OrdersList",
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindFirstDescendant(cf => cf.ByAutomationId(\"OrdersList\")).FindFirstDescendant(cf => cf.ByName(\"Order { OrderNumber = SO-1003, Customer = Northwind }\").And(cf.ByControlType(ControlType.ListItem)))",
+          "appium": "driver.FindElement(MobileBy.AccessibilityId(\"OrdersList\")).FindElement(By.XPath(\".//ListItem[@Name='Order { OrderNumber = SO-1003, Customer = Northwind }']\"))"
+        },
+        {
+          "rank": 2,
+          "strength": "medium",
+          "confidence": 0.5,
+          "description": "Name=\"Order { OrderNumber = SO-1003, Customer = Northwind }\" + ControlType=ListItem (window \"OrdersWindow\")",
+          "reason": "The name is the text the user sees, so this breaks if the wording changes or the app is translated.",
+          "query": {
+            "name": "Order { OrderNumber = SO-1003, Customer = Northwind }",
+            "controlType": "ListItem",
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindFirstDescendant(cf => cf.ByName(\"Order { OrderNumber = SO-1003, Customer = Northwind }\").And(cf.ByControlType(ControlType.ListItem)))",
+          "appium": "driver.FindElement(By.XPath(\"//ListItem[@Name='Order { OrderNumber = SO-1003, Customer = Northwind }']\"))"
+        },
+        {
+          "rank": 3,
+          "strength": "low",
+          "confidence": 0.2,
+          "description": "ControlType=ListItem, match #3 (window \"OrdersWindow\")",
+          "reason": "The 3rd ListItem on the window. Breaks as soon as a ListItem is added, removed or moved. Use only as a last resort.",
+          "query": {
+            "controlType": "ListItem",
+            "index": 3,
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindAllDescendants(cf => cf.ByControlType(ControlType.ListItem))[2]",
+          "appium": "driver.FindElement(By.XPath(\"(//ListItem)[3]\"))"
+        }
+      ]
+    },
+    {
+      "screen": "OrdersWindow",
+      "element": "Button \"Remove\" #RemoveButton",
+      "controlType": "Button",
+      "automationId": "RemoveButton",
+      "name": "Remove",
+      "note": "ID is used more than once, give it a unique one",
+      "locators": [
+        {
+          "rank": 1,
+          "strength": "low",
+          "confidence": 0.2,
+          "description": "ControlType=Button, match #12 (window \"OrdersWindow\")",
+          "reason": "The 12th Button on the window. Breaks as soon as a Button is added, removed or moved. Use only as a last resort.",
+          "query": {
+            "controlType": "Button",
+            "index": 12,
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindAllDescendants(cf => cf.ByControlType(ControlType.Button))[11]",
+          "appium": "driver.FindElement(By.XPath(\"(//Button)[12]\"))"
+        }
+      ]
+    },
+    {
+      "screen": "OrdersWindow",
+      "element": "Text \"SO-1003\"",
+      "controlType": "Text",
+      "name": "SO-1003",
+      "note": "Add an AutomationId",
+      "locators": [
+        {
+          "rank": 1,
+          "strength": "medium",
+          "confidence": 0.6,
+          "description": "inside \"OrdersList\": Name=\"SO-1003\" + ControlType=Text (window \"OrdersWindow\")",
+          "reason": "Looks inside \"OrdersList\" (List) first, where this element's name is unique. The name is shown text, so it changes if the wording or language changes.",
+          "query": {
+            "name": "SO-1003",
+            "controlType": "Text",
+            "within": "OrdersList",
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindFirstDescendant(cf => cf.ByAutomationId(\"OrdersList\")).FindFirstDescendant(cf => cf.ByName(\"SO-1003\").And(cf.ByControlType(ControlType.Text)))",
+          "appium": "driver.FindElement(MobileBy.AccessibilityId(\"OrdersList\")).FindElement(By.XPath(\".//Text[@Name='SO-1003']\"))"
+        },
+        {
+          "rank": 2,
+          "strength": "low",
+          "confidence": 0.2,
+          "description": "ControlType=Text, match #15 (window \"OrdersWindow\")",
+          "reason": "The 15th Text on the window. Breaks as soon as a Text is added, removed or moved. Use only as a last resort.",
+          "query": {
+            "controlType": "Text",
+            "index": 15,
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindAllDescendants(cf => cf.ByControlType(ControlType.Text))[14]",
+          "appium": "driver.FindElement(By.XPath(\"(//Text)[15]\"))"
+        }
+      ]
+    },
+    {
+      "screen": "OrdersWindow",
+      "element": "ListItem \"Order { OrderNumber = SO-1004, Customer = Adventure Works }\"",
+      "controlType": "ListItem",
+      "name": "Order { OrderNumber = SO-1004, Customer = Adventure Works }",
+      "note": "Add an AutomationId",
+      "locators": [
+        {
+          "rank": 1,
+          "strength": "medium",
+          "confidence": 0.6,
+          "description": "inside \"OrdersList\": Name=\"Order { OrderNumber = SO-1004, Customer = Adventure Works }\" + ControlType=ListItem (window \"OrdersWindow\")",
+          "reason": "Looks inside \"OrdersList\" (List) first, where this element's name is unique. The name is shown text, so it changes if the wording or language changes.",
+          "query": {
+            "name": "Order { OrderNumber = SO-1004, Customer = Adventure Works }",
+            "controlType": "ListItem",
+            "within": "OrdersList",
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindFirstDescendant(cf => cf.ByAutomationId(\"OrdersList\")).FindFirstDescendant(cf => cf.ByName(\"Order { OrderNumber = SO-1004, Customer = Adventure Works }\").And(cf.ByControlType(ControlType.ListItem)))",
+          "appium": "driver.FindElement(MobileBy.AccessibilityId(\"OrdersList\")).FindElement(By.XPath(\".//ListItem[@Name='Order { OrderNumber = SO-1004, Customer = Adventure Works }']\"))"
+        },
+        {
+          "rank": 2,
+          "strength": "medium",
+          "confidence": 0.5,
+          "description": "Name=\"Order { OrderNumber = SO-1004, Customer = Adventure Works }\" + ControlType=ListItem (window \"OrdersWindow\")",
+          "reason": "The name is the text the user sees, so this breaks if the wording changes or the app is translated.",
+          "query": {
+            "name": "Order { OrderNumber = SO-1004, Customer = Adventure Works }",
+            "controlType": "ListItem",
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindFirstDescendant(cf => cf.ByName(\"Order { OrderNumber = SO-1004, Customer = Adventure Works }\").And(cf.ByControlType(ControlType.ListItem)))",
+          "appium": "driver.FindElement(By.XPath(\"//ListItem[@Name='Order { OrderNumber = SO-1004, Customer = Adventure Works }']\"))"
+        },
+        {
+          "rank": 3,
+          "strength": "low",
+          "confidence": 0.2,
+          "description": "ControlType=ListItem, match #4 (window \"OrdersWindow\")",
+          "reason": "The 4th ListItem on the window. Breaks as soon as a ListItem is added, removed or moved. Use only as a last resort.",
+          "query": {
+            "controlType": "ListItem",
+            "index": 4,
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindAllDescendants(cf => cf.ByControlType(ControlType.ListItem))[3]",
+          "appium": "driver.FindElement(By.XPath(\"(//ListItem)[4]\"))"
+        }
+      ]
+    },
+    {
+      "screen": "OrdersWindow",
+      "element": "Button \"Remove\" #RemoveButton",
+      "controlType": "Button",
+      "automationId": "RemoveButton",
+      "name": "Remove",
+      "note": "ID is used more than once, give it a unique one",
+      "locators": [
+        {
+          "rank": 1,
+          "strength": "low",
+          "confidence": 0.2,
+          "description": "ControlType=Button, match #13 (window \"OrdersWindow\")",
+          "reason": "The 13th Button on the window. Breaks as soon as a Button is added, removed or moved. Use only as a last resort.",
+          "query": {
+            "controlType": "Button",
+            "index": 13,
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindAllDescendants(cf => cf.ByControlType(ControlType.Button))[12]",
+          "appium": "driver.FindElement(By.XPath(\"(//Button)[13]\"))"
+        }
+      ]
+    },
+    {
+      "screen": "OrdersWindow",
+      "element": "Text \"SO-1004\"",
+      "controlType": "Text",
+      "name": "SO-1004",
+      "note": "Add an AutomationId",
+      "locators": [
+        {
+          "rank": 1,
+          "strength": "medium",
+          "confidence": 0.6,
+          "description": "inside \"OrdersList\": Name=\"SO-1004\" + ControlType=Text (window \"OrdersWindow\")",
+          "reason": "Looks inside \"OrdersList\" (List) first, where this element's name is unique. The name is shown text, so it changes if the wording or language changes.",
+          "query": {
+            "name": "SO-1004",
+            "controlType": "Text",
+            "within": "OrdersList",
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindFirstDescendant(cf => cf.ByAutomationId(\"OrdersList\")).FindFirstDescendant(cf => cf.ByName(\"SO-1004\").And(cf.ByControlType(ControlType.Text)))",
+          "appium": "driver.FindElement(MobileBy.AccessibilityId(\"OrdersList\")).FindElement(By.XPath(\".//Text[@Name='SO-1004']\"))"
+        },
+        {
+          "rank": 2,
+          "strength": "low",
+          "confidence": 0.2,
+          "description": "ControlType=Text, match #17 (window \"OrdersWindow\")",
+          "reason": "The 17th Text on the window. Breaks as soon as a Text is added, removed or moved. Use only as a last resort.",
+          "query": {
+            "controlType": "Text",
+            "index": 17,
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindAllDescendants(cf => cf.ByControlType(ControlType.Text))[16]",
+          "appium": "driver.FindElement(By.XPath(\"(//Text)[17]\"))"
+        }
+      ]
+    },
+    {
+      "screen": "OrdersWindow",
+      "element": "Tab #OrderTabs",
+      "controlType": "Tab",
+      "automationId": "OrderTabs",
+      "locators": [
+        {
+          "rank": 1,
+          "strength": "high",
+          "confidence": 0.95,
+          "description": "AutomationId=\"OrderTabs\" (window \"OrdersWindow\")",
+          "reason": "The AutomationId is unique on this window and looks meaningful. IDs don't change when the text, the language or the layout changes.",
+          "query": {
+            "automationId": "OrderTabs",
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindFirstDescendant(cf => cf.ByAutomationId(\"OrderTabs\"))",
+          "appium": "driver.FindElement(MobileBy.AccessibilityId(\"OrderTabs\"))"
+        },
+        {
+          "rank": 2,
+          "strength": "low",
+          "confidence": 0.2,
+          "description": "ControlType=Tab, match #1 (window \"OrdersWindow\")",
+          "reason": "The 1st Tab on the window. Breaks as soon as a Tab is added, removed or moved. Use only as a last resort.",
+          "query": {
+            "controlType": "Tab",
+            "index": 1,
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindAllDescendants(cf => cf.ByControlType(ControlType.Tab))[0]",
+          "appium": "driver.FindElement(By.XPath(\"(//Tab)[1]\"))"
+        }
+      ]
+    },
+    {
+      "screen": "OrdersWindow",
+      "element": "TabItem \"Lines\" #LinesTab",
+      "controlType": "TabItem",
+      "automationId": "LinesTab",
+      "name": "Lines",
+      "locators": [
+        {
+          "rank": 1,
+          "strength": "high",
+          "confidence": 0.95,
+          "description": "AutomationId=\"LinesTab\" (window \"OrdersWindow\")",
+          "reason": "The AutomationId is unique on this window and looks meaningful. IDs don't change when the text, the language or the layout changes.",
+          "query": {
+            "automationId": "LinesTab",
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindFirstDescendant(cf => cf.ByAutomationId(\"LinesTab\"))",
+          "appium": "driver.FindElement(MobileBy.AccessibilityId(\"LinesTab\"))"
+        },
+        {
+          "rank": 2,
+          "strength": "medium",
+          "confidence": 0.5,
+          "description": "Name=\"Lines\" + ControlType=TabItem (window \"OrdersWindow\")",
+          "reason": "The name is the text the user sees, so this breaks if the wording changes or the app is translated.",
+          "query": {
+            "name": "Lines",
+            "controlType": "TabItem",
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindFirstDescendant(cf => cf.ByName(\"Lines\").And(cf.ByControlType(ControlType.TabItem)))",
+          "appium": "driver.FindElement(By.XPath(\"//TabItem[@Name='Lines']\"))"
+        },
+        {
+          "rank": 3,
+          "strength": "low",
+          "confidence": 0.2,
+          "description": "ControlType=TabItem, match #1 (window \"OrdersWindow\")",
+          "reason": "The 1st TabItem on the window. Breaks as soon as a TabItem is added, removed or moved. Use only as a last resort.",
+          "query": {
+            "controlType": "TabItem",
+            "index": 1,
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindAllDescendants(cf => cf.ByControlType(ControlType.TabItem))[0]",
+          "appium": "driver.FindElement(By.XPath(\"(//TabItem)[1]\"))"
+        }
+      ]
+    },
+    {
+      "screen": "OrdersWindow",
+      "element": "Text \"Lines\"",
+      "controlType": "Text",
+      "name": "Lines",
+      "note": "Add an AutomationId",
+      "locators": [
+        {
+          "rank": 1,
+          "strength": "medium",
+          "confidence": 0.6,
+          "description": "inside \"LinesTab\": Name=\"Lines\" + ControlType=Text (window \"OrdersWindow\")",
+          "reason": "Looks inside \"LinesTab\" (TabItem) first, where this element's name is unique. The name is shown text, so it changes if the wording or language changes.",
+          "query": {
+            "name": "Lines",
+            "controlType": "Text",
+            "within": "LinesTab",
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindFirstDescendant(cf => cf.ByAutomationId(\"LinesTab\")).FindFirstDescendant(cf => cf.ByName(\"Lines\").And(cf.ByControlType(ControlType.Text)))",
+          "appium": "driver.FindElement(MobileBy.AccessibilityId(\"LinesTab\")).FindElement(By.XPath(\".//Text[@Name='Lines']\"))"
+        },
+        {
+          "rank": 2,
+          "strength": "medium",
+          "confidence": 0.5,
+          "description": "Name=\"Lines\" + ControlType=Text (window \"OrdersWindow\")",
+          "reason": "The name is the text the user sees, so this breaks if the wording changes or the app is translated.",
+          "query": {
+            "name": "Lines",
+            "controlType": "Text",
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindFirstDescendant(cf => cf.ByName(\"Lines\").And(cf.ByControlType(ControlType.Text)))",
+          "appium": "driver.FindElement(By.XPath(\"//Text[@Name='Lines']\"))"
+        },
+        {
+          "rank": 3,
+          "strength": "low",
+          "confidence": 0.2,
+          "description": "ControlType=Text, match #18 (window \"OrdersWindow\")",
+          "reason": "The 18th Text on the window. Breaks as soon as a Text is added, removed or moved. Use only as a last resort.",
+          "query": {
+            "controlType": "Text",
+            "index": 18,
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindAllDescendants(cf => cf.ByControlType(ControlType.Text))[17]",
+          "appium": "driver.FindElement(By.XPath(\"(//Text)[18]\"))"
+        }
+      ]
+    },
+    {
+      "screen": "OrdersWindow",
+      "element": "DataGrid \"Order lines\" #OrdersGrid",
+      "controlType": "DataGrid",
+      "automationId": "OrdersGrid",
+      "name": "Order lines",
+      "locators": [
+        {
+          "rank": 1,
+          "strength": "high",
+          "confidence": 0.95,
+          "description": "AutomationId=\"OrdersGrid\" (window \"OrdersWindow\")",
+          "reason": "The AutomationId is unique on this window and looks meaningful. IDs don't change when the text, the language or the layout changes.",
+          "query": {
+            "automationId": "OrdersGrid",
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindFirstDescendant(cf => cf.ByAutomationId(\"OrdersGrid\"))",
+          "appium": "driver.FindElement(MobileBy.AccessibilityId(\"OrdersGrid\"))"
+        },
+        {
+          "rank": 2,
+          "strength": "medium",
+          "confidence": 0.5,
+          "description": "Name=\"Order lines\" + ControlType=DataGrid (window \"OrdersWindow\")",
+          "reason": "The name is the text the user sees, so this breaks if the wording changes or the app is translated.",
+          "query": {
+            "name": "Order lines",
+            "controlType": "DataGrid",
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindFirstDescendant(cf => cf.ByName(\"Order lines\").And(cf.ByControlType(ControlType.DataGrid)))",
+          "appium": "driver.FindElement(By.XPath(\"//DataGrid[@Name='Order lines']\"))"
+        },
+        {
+          "rank": 3,
+          "strength": "low",
+          "confidence": 0.2,
+          "description": "ControlType=DataGrid, match #1 (window \"OrdersWindow\")",
+          "reason": "The 1st DataGrid on the window. Breaks as soon as a DataGrid is added, removed or moved. Use only as a last resort.",
+          "query": {
+            "controlType": "DataGrid",
+            "index": 1,
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindAllDescendants(cf => cf.ByControlType(ControlType.DataGrid))[0]",
+          "appium": "driver.FindElement(By.XPath(\"(//DataGrid)[1]\"))"
+        }
+      ]
+    },
+    {
+      "screen": "OrdersWindow",
+      "element": "Header #PART_ColumnHeadersPresenter",
+      "controlType": "Header",
+      "automationId": "PART_ColumnHeadersPresenter",
+      "locators": [
+        {
+          "rank": 1,
+          "strength": "high",
+          "confidence": 0.95,
+          "description": "AutomationId=\"PART_ColumnHeadersPresenter\" (window \"OrdersWindow\")",
+          "reason": "The AutomationId is unique on this window and looks meaningful. IDs don't change when the text, the language or the layout changes.",
+          "query": {
+            "automationId": "PART_ColumnHeadersPresenter",
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindFirstDescendant(cf => cf.ByAutomationId(\"PART_ColumnHeadersPresenter\"))",
+          "appium": "driver.FindElement(MobileBy.AccessibilityId(\"PART_ColumnHeadersPresenter\"))"
+        },
+        {
+          "rank": 2,
+          "strength": "low",
+          "confidence": 0.2,
+          "description": "ControlType=Header, match #1 (window \"OrdersWindow\")",
+          "reason": "The 1st Header on the window. Breaks as soon as a Header is added, removed or moved. Use only as a last resort.",
+          "query": {
+            "controlType": "Header",
+            "index": 1,
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindAllDescendants(cf => cf.ByControlType(ControlType.Header))[0]",
+          "appium": "driver.FindElement(By.XPath(\"(//Header)[1]\"))"
+        }
+      ]
+    },
+    {
+      "screen": "OrdersWindow",
+      "element": "HeaderItem \"Order\"",
+      "controlType": "HeaderItem",
+      "name": "Order",
+      "note": "Add an AutomationId",
+      "locators": [
+        {
+          "rank": 1,
+          "strength": "medium",
+          "confidence": 0.6,
+          "description": "inside \"PART_ColumnHeadersPresenter\": Name=\"Order\" + ControlType=HeaderItem (window \"OrdersWindow\")",
+          "reason": "Looks inside \"PART_ColumnHeadersPresenter\" (Header) first, where this element's name is unique. The name is shown text, so it changes if the wording or language changes.",
+          "query": {
+            "name": "Order",
+            "controlType": "HeaderItem",
+            "within": "PART_ColumnHeadersPresenter",
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindFirstDescendant(cf => cf.ByAutomationId(\"PART_ColumnHeadersPresenter\")).FindFirstDescendant(cf => cf.ByName(\"Order\").And(cf.ByControlType(ControlType.HeaderItem)))",
+          "appium": "driver.FindElement(MobileBy.AccessibilityId(\"PART_ColumnHeadersPresenter\")).FindElement(By.XPath(\".//HeaderItem[@Name='Order']\"))"
+        },
+        {
+          "rank": 2,
+          "strength": "medium",
+          "confidence": 0.5,
+          "description": "Name=\"Order\" + ControlType=HeaderItem (window \"OrdersWindow\")",
+          "reason": "The name is the text the user sees, so this breaks if the wording changes or the app is translated.",
+          "query": {
+            "name": "Order",
+            "controlType": "HeaderItem",
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindFirstDescendant(cf => cf.ByName(\"Order\").And(cf.ByControlType(ControlType.HeaderItem)))",
+          "appium": "driver.FindElement(By.XPath(\"//HeaderItem[@Name='Order']\"))"
+        },
+        {
+          "rank": 3,
+          "strength": "low",
+          "confidence": 0.2,
+          "description": "ControlType=HeaderItem, match #1 (window \"OrdersWindow\")",
+          "reason": "The 1st HeaderItem on the window. Breaks as soon as a HeaderItem is added, removed or moved. Use only as a last resort.",
+          "query": {
+            "controlType": "HeaderItem",
+            "index": 1,
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindAllDescendants(cf => cf.ByControlType(ControlType.HeaderItem))[0]",
+          "appium": "driver.FindElement(By.XPath(\"(//HeaderItem)[1]\"))"
+        }
+      ]
+    },
+    {
+      "screen": "OrdersWindow",
+      "element": "Text \"Order\"",
+      "controlType": "Text",
+      "name": "Order",
+      "note": "Add an AutomationId",
+      "locators": [
+        {
+          "rank": 1,
+          "strength": "medium",
+          "confidence": 0.6,
+          "description": "inside \"PART_ColumnHeadersPresenter\": Name=\"Order\" + ControlType=Text (window \"OrdersWindow\")",
+          "reason": "Looks inside \"PART_ColumnHeadersPresenter\" (Header) first, where this element's name is unique. The name is shown text, so it changes if the wording or language changes.",
+          "query": {
+            "name": "Order",
+            "controlType": "Text",
+            "within": "PART_ColumnHeadersPresenter",
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindFirstDescendant(cf => cf.ByAutomationId(\"PART_ColumnHeadersPresenter\")).FindFirstDescendant(cf => cf.ByName(\"Order\").And(cf.ByControlType(ControlType.Text)))",
+          "appium": "driver.FindElement(MobileBy.AccessibilityId(\"PART_ColumnHeadersPresenter\")).FindElement(By.XPath(\".//Text[@Name='Order']\"))"
+        },
+        {
+          "rank": 2,
+          "strength": "medium",
+          "confidence": 0.5,
+          "description": "Name=\"Order\" + ControlType=Text (window \"OrdersWindow\")",
+          "reason": "The name is the text the user sees, so this breaks if the wording changes or the app is translated.",
+          "query": {
+            "name": "Order",
+            "controlType": "Text",
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindFirstDescendant(cf => cf.ByName(\"Order\").And(cf.ByControlType(ControlType.Text)))",
+          "appium": "driver.FindElement(By.XPath(\"//Text[@Name='Order']\"))"
+        },
+        {
+          "rank": 3,
+          "strength": "low",
+          "confidence": 0.2,
+          "description": "ControlType=Text, match #19 (window \"OrdersWindow\")",
+          "reason": "The 19th Text on the window. Breaks as soon as a Text is added, removed or moved. Use only as a last resort.",
+          "query": {
+            "controlType": "Text",
+            "index": 19,
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindAllDescendants(cf => cf.ByControlType(ControlType.Text))[18]",
+          "appium": "driver.FindElement(By.XPath(\"(//Text)[19]\"))"
+        }
+      ]
+    },
+    {
+      "screen": "OrdersWindow",
+      "element": "HeaderItem \"Customer\"",
+      "controlType": "HeaderItem",
+      "name": "Customer",
+      "note": "Add an AutomationId",
+      "locators": [
+        {
+          "rank": 1,
+          "strength": "medium",
+          "confidence": 0.6,
+          "description": "inside \"PART_ColumnHeadersPresenter\": Name=\"Customer\" + ControlType=HeaderItem (window \"OrdersWindow\")",
+          "reason": "Looks inside \"PART_ColumnHeadersPresenter\" (Header) first, where this element's name is unique. The name is shown text, so it changes if the wording or language changes.",
+          "query": {
+            "name": "Customer",
+            "controlType": "HeaderItem",
+            "within": "PART_ColumnHeadersPresenter",
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindFirstDescendant(cf => cf.ByAutomationId(\"PART_ColumnHeadersPresenter\")).FindFirstDescendant(cf => cf.ByName(\"Customer\").And(cf.ByControlType(ControlType.HeaderItem)))",
+          "appium": "driver.FindElement(MobileBy.AccessibilityId(\"PART_ColumnHeadersPresenter\")).FindElement(By.XPath(\".//HeaderItem[@Name='Customer']\"))"
+        },
+        {
+          "rank": 2,
+          "strength": "medium",
+          "confidence": 0.5,
+          "description": "Name=\"Customer\" + ControlType=HeaderItem (window \"OrdersWindow\")",
+          "reason": "The name is the text the user sees, so this breaks if the wording changes or the app is translated.",
+          "query": {
+            "name": "Customer",
+            "controlType": "HeaderItem",
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindFirstDescendant(cf => cf.ByName(\"Customer\").And(cf.ByControlType(ControlType.HeaderItem)))",
+          "appium": "driver.FindElement(By.XPath(\"//HeaderItem[@Name='Customer']\"))"
+        },
+        {
+          "rank": 3,
+          "strength": "low",
+          "confidence": 0.2,
+          "description": "ControlType=HeaderItem, match #2 (window \"OrdersWindow\")",
+          "reason": "The 2nd HeaderItem on the window. Breaks as soon as a HeaderItem is added, removed or moved. Use only as a last resort.",
+          "query": {
+            "controlType": "HeaderItem",
+            "index": 2,
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindAllDescendants(cf => cf.ByControlType(ControlType.HeaderItem))[1]",
+          "appium": "driver.FindElement(By.XPath(\"(//HeaderItem)[2]\"))"
+        }
+      ]
+    },
+    {
+      "screen": "OrdersWindow",
+      "element": "Text \"Customer\"",
+      "controlType": "Text",
+      "name": "Customer",
+      "note": "Add an AutomationId",
+      "locators": [
+        {
+          "rank": 1,
+          "strength": "medium",
+          "confidence": 0.6,
+          "description": "inside \"PART_ColumnHeadersPresenter\": Name=\"Customer\" + ControlType=Text (window \"OrdersWindow\")",
+          "reason": "Looks inside \"PART_ColumnHeadersPresenter\" (Header) first, where this element's name is unique. The name is shown text, so it changes if the wording or language changes.",
+          "query": {
+            "name": "Customer",
+            "controlType": "Text",
+            "within": "PART_ColumnHeadersPresenter",
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindFirstDescendant(cf => cf.ByAutomationId(\"PART_ColumnHeadersPresenter\")).FindFirstDescendant(cf => cf.ByName(\"Customer\").And(cf.ByControlType(ControlType.Text)))",
+          "appium": "driver.FindElement(MobileBy.AccessibilityId(\"PART_ColumnHeadersPresenter\")).FindElement(By.XPath(\".//Text[@Name='Customer']\"))"
+        },
+        {
+          "rank": 2,
+          "strength": "medium",
+          "confidence": 0.5,
+          "description": "Name=\"Customer\" + ControlType=Text (window \"OrdersWindow\")",
+          "reason": "The name is the text the user sees, so this breaks if the wording changes or the app is translated.",
+          "query": {
+            "name": "Customer",
+            "controlType": "Text",
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindFirstDescendant(cf => cf.ByName(\"Customer\").And(cf.ByControlType(ControlType.Text)))",
+          "appium": "driver.FindElement(By.XPath(\"//Text[@Name='Customer']\"))"
+        },
+        {
+          "rank": 3,
+          "strength": "low",
+          "confidence": 0.2,
+          "description": "ControlType=Text, match #20 (window \"OrdersWindow\")",
+          "reason": "The 20th Text on the window. Breaks as soon as a Text is added, removed or moved. Use only as a last resort.",
+          "query": {
+            "controlType": "Text",
+            "index": 20,
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindAllDescendants(cf => cf.ByControlType(ControlType.Text))[19]",
+          "appium": "driver.FindElement(By.XPath(\"(//Text)[20]\"))"
+        }
+      ]
+    },
+    {
+      "screen": "OrdersWindow",
+      "element": "DataItem \"Order { OrderNumber = SO-1001, Customer = Contoso }\" #SO-1001",
+      "controlType": "DataItem",
+      "automationId": "SO-1001",
+      "name": "Order { OrderNumber = SO-1001, Customer = Contoso }",
+      "locators": [
+        {
+          "rank": 1,
+          "strength": "high",
+          "confidence": 0.95,
+          "description": "AutomationId=\"SO-1001\" (window \"OrdersWindow\")",
+          "reason": "The AutomationId is unique on this window and looks meaningful. IDs don't change when the text, the language or the layout changes.",
+          "query": {
+            "automationId": "SO-1001",
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindFirstDescendant(cf => cf.ByAutomationId(\"SO-1001\"))",
+          "appium": "driver.FindElement(MobileBy.AccessibilityId(\"SO-1001\"))"
+        },
+        {
+          "rank": 2,
+          "strength": "medium",
+          "confidence": 0.5,
+          "description": "Name=\"Order { OrderNumber = SO-1001, Customer = Contoso }\" + ControlType=DataItem (window \"OrdersWindow\")",
+          "reason": "The name is the text the user sees, so this breaks if the wording changes or the app is translated.",
+          "query": {
+            "name": "Order { OrderNumber = SO-1001, Customer = Contoso }",
+            "controlType": "DataItem",
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindFirstDescendant(cf => cf.ByName(\"Order { OrderNumber = SO-1001, Customer = Contoso }\").And(cf.ByControlType(ControlType.DataItem)))",
+          "appium": "driver.FindElement(By.XPath(\"//DataItem[@Name='Order { OrderNumber = SO-1001, Customer = Contoso }']\"))"
+        },
+        {
+          "rank": 3,
+          "strength": "low",
+          "confidence": 0.2,
+          "description": "ControlType=DataItem, match #1 (window \"OrdersWindow\")",
+          "reason": "The 1st DataItem on the window. Breaks as soon as a DataItem is added, removed or moved. Use only as a last resort.",
+          "query": {
+            "controlType": "DataItem",
+            "index": 1,
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindAllDescendants(cf => cf.ByControlType(ControlType.DataItem))[0]",
+          "appium": "driver.FindElement(By.XPath(\"(//DataItem)[1]\"))"
+        }
+      ]
+    },
+    {
+      "screen": "OrdersWindow",
+      "element": "Custom(DataGridCell) \"SO-1001\"",
+      "controlType": "Custom",
+      "name": "SO-1001",
+      "note": "Add an AutomationId",
+      "locators": [
+        {
+          "rank": 1,
+          "strength": "medium",
+          "confidence": 0.6,
+          "description": "inside \"SO-1001\": Name=\"SO-1001\" + ControlType=Custom (window \"OrdersWindow\")",
+          "reason": "Looks inside \"SO-1001\" (DataItem) first, where this element's name is unique. The name is shown text, so it changes if the wording or language changes.",
+          "query": {
+            "name": "SO-1001",
+            "controlType": "Custom",
+            "within": "SO-1001",
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindFirstDescendant(cf => cf.ByAutomationId(\"SO-1001\")).FindFirstDescendant(cf => cf.ByName(\"SO-1001\").And(cf.ByControlType(ControlType.Custom)))",
+          "appium": "driver.FindElement(MobileBy.AccessibilityId(\"SO-1001\")).FindElement(By.XPath(\".//Custom[@Name='SO-1001']\"))"
+        },
+        {
+          "rank": 2,
+          "strength": "medium",
+          "confidence": 0.5,
+          "description": "Name=\"SO-1001\" + ControlType=Custom (window \"OrdersWindow\")",
+          "reason": "The name is the text the user sees, so this breaks if the wording changes or the app is translated.",
+          "query": {
+            "name": "SO-1001",
+            "controlType": "Custom",
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindFirstDescendant(cf => cf.ByName(\"SO-1001\").And(cf.ByControlType(ControlType.Custom)))",
+          "appium": "driver.FindElement(By.XPath(\"//Custom[@Name='SO-1001']\"))"
+        },
+        {
+          "rank": 3,
+          "strength": "low",
+          "confidence": 0.2,
+          "description": "ControlType=Custom, match #1 (window \"OrdersWindow\")",
+          "reason": "The 1st Custom on the window. Breaks as soon as a Custom is added, removed or moved. Use only as a last resort.",
+          "query": {
+            "controlType": "Custom",
+            "index": 1,
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindAllDescendants(cf => cf.ByControlType(ControlType.Custom))[0]",
+          "appium": "driver.FindElement(By.XPath(\"(//Custom)[1]\"))"
+        }
+      ]
+    },
+    {
+      "screen": "OrdersWindow",
+      "element": "Text \"SO-1001\"",
+      "controlType": "Text",
+      "name": "SO-1001",
+      "note": "Add an AutomationId",
+      "locators": [
+        {
+          "rank": 1,
+          "strength": "medium",
+          "confidence": 0.6,
+          "description": "inside \"SO-1001\": Name=\"SO-1001\" + ControlType=Text (window \"OrdersWindow\")",
+          "reason": "Looks inside \"SO-1001\" (DataItem) first, where this element's name is unique. The name is shown text, so it changes if the wording or language changes.",
+          "query": {
+            "name": "SO-1001",
+            "controlType": "Text",
+            "within": "SO-1001",
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindFirstDescendant(cf => cf.ByAutomationId(\"SO-1001\")).FindFirstDescendant(cf => cf.ByName(\"SO-1001\").And(cf.ByControlType(ControlType.Text)))",
+          "appium": "driver.FindElement(MobileBy.AccessibilityId(\"SO-1001\")).FindElement(By.XPath(\".//Text[@Name='SO-1001']\"))"
+        },
+        {
+          "rank": 2,
+          "strength": "low",
+          "confidence": 0.2,
+          "description": "ControlType=Text, match #22 (window \"OrdersWindow\")",
+          "reason": "The 22nd Text on the window. Breaks as soon as a Text is added, removed or moved. Use only as a last resort.",
+          "query": {
+            "controlType": "Text",
+            "index": 22,
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindAllDescendants(cf => cf.ByControlType(ControlType.Text))[21]",
+          "appium": "driver.FindElement(By.XPath(\"(//Text)[22]\"))"
+        }
+      ]
+    },
+    {
+      "screen": "OrdersWindow",
+      "element": "Custom(DataGridCell) \"Contoso\"",
+      "controlType": "Custom",
+      "name": "Contoso",
+      "note": "Add an AutomationId",
+      "locators": [
+        {
+          "rank": 1,
+          "strength": "medium",
+          "confidence": 0.6,
+          "description": "inside \"SO-1001\": Name=\"Contoso\" + ControlType=Custom (window \"OrdersWindow\")",
+          "reason": "Looks inside \"SO-1001\" (DataItem) first, where this element's name is unique. The name is shown text, so it changes if the wording or language changes.",
+          "query": {
+            "name": "Contoso",
+            "controlType": "Custom",
+            "within": "SO-1001",
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindFirstDescendant(cf => cf.ByAutomationId(\"SO-1001\")).FindFirstDescendant(cf => cf.ByName(\"Contoso\").And(cf.ByControlType(ControlType.Custom)))",
+          "appium": "driver.FindElement(MobileBy.AccessibilityId(\"SO-1001\")).FindElement(By.XPath(\".//Custom[@Name='Contoso']\"))"
+        },
+        {
+          "rank": 2,
+          "strength": "medium",
+          "confidence": 0.5,
+          "description": "Name=\"Contoso\" + ControlType=Custom (window \"OrdersWindow\")",
+          "reason": "The name is the text the user sees, so this breaks if the wording changes or the app is translated.",
+          "query": {
+            "name": "Contoso",
+            "controlType": "Custom",
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindFirstDescendant(cf => cf.ByName(\"Contoso\").And(cf.ByControlType(ControlType.Custom)))",
+          "appium": "driver.FindElement(By.XPath(\"//Custom[@Name='Contoso']\"))"
+        },
+        {
+          "rank": 3,
+          "strength": "low",
+          "confidence": 0.2,
+          "description": "ControlType=Custom, match #2 (window \"OrdersWindow\")",
+          "reason": "The 2nd Custom on the window. Breaks as soon as a Custom is added, removed or moved. Use only as a last resort.",
+          "query": {
+            "controlType": "Custom",
+            "index": 2,
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindAllDescendants(cf => cf.ByControlType(ControlType.Custom))[1]",
+          "appium": "driver.FindElement(By.XPath(\"(//Custom)[2]\"))"
+        }
+      ]
+    },
+    {
+      "screen": "OrdersWindow",
+      "element": "Text \"Contoso\"",
+      "controlType": "Text",
+      "name": "Contoso",
+      "note": "Add an AutomationId",
+      "locators": [
+        {
+          "rank": 1,
+          "strength": "medium",
+          "confidence": 0.6,
+          "description": "inside \"SO-1001\": Name=\"Contoso\" + ControlType=Text (window \"OrdersWindow\")",
+          "reason": "Looks inside \"SO-1001\" (DataItem) first, where this element's name is unique. The name is shown text, so it changes if the wording or language changes.",
+          "query": {
+            "name": "Contoso",
+            "controlType": "Text",
+            "within": "SO-1001",
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindFirstDescendant(cf => cf.ByAutomationId(\"SO-1001\")).FindFirstDescendant(cf => cf.ByName(\"Contoso\").And(cf.ByControlType(ControlType.Text)))",
+          "appium": "driver.FindElement(MobileBy.AccessibilityId(\"SO-1001\")).FindElement(By.XPath(\".//Text[@Name='Contoso']\"))"
+        },
+        {
+          "rank": 2,
+          "strength": "medium",
+          "confidence": 0.5,
+          "description": "Name=\"Contoso\" + ControlType=Text (window \"OrdersWindow\")",
+          "reason": "The name is the text the user sees, so this breaks if the wording changes or the app is translated.",
+          "query": {
+            "name": "Contoso",
+            "controlType": "Text",
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindFirstDescendant(cf => cf.ByName(\"Contoso\").And(cf.ByControlType(ControlType.Text)))",
+          "appium": "driver.FindElement(By.XPath(\"//Text[@Name='Contoso']\"))"
+        },
+        {
+          "rank": 3,
+          "strength": "low",
+          "confidence": 0.2,
+          "description": "ControlType=Text, match #23 (window \"OrdersWindow\")",
+          "reason": "The 23rd Text on the window. Breaks as soon as a Text is added, removed or moved. Use only as a last resort.",
+          "query": {
+            "controlType": "Text",
+            "index": 23,
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindAllDescendants(cf => cf.ByControlType(ControlType.Text))[22]",
+          "appium": "driver.FindElement(By.XPath(\"(//Text)[23]\"))"
+        }
+      ]
+    },
+    {
+      "screen": "OrdersWindow",
+      "element": "Custom(DataGridCell) \"Item: Order { OrderNumber = SO-1001, Customer = Contoso }, …\"",
+      "controlType": "Custom",
+      "name": "Item: Order { OrderNumber = SO-1001, Customer = Contoso }, Column Display Index: 2",
+      "note": "Add an AutomationId",
+      "locators": [
+        {
+          "rank": 1,
+          "strength": "medium",
+          "confidence": 0.6,
+          "description": "inside \"SO-1001\": Name=\"Item: Order { OrderNumber = SO-1001, Customer = Contoso }, Column Display Index: 2\" + ControlType=Custom (window \"OrdersWindow\")",
+          "reason": "Looks inside \"SO-1001\" (DataItem) first, where this element's name is unique. The name is shown text, so it changes if the wording or language changes.",
+          "query": {
+            "name": "Item: Order { OrderNumber = SO-1001, Customer = Contoso }, Column Display Index: 2",
+            "controlType": "Custom",
+            "within": "SO-1001",
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindFirstDescendant(cf => cf.ByAutomationId(\"SO-1001\")).FindFirstDescendant(cf => cf.ByName(\"Item: Order { OrderNumber = SO-1001, Customer = Contoso }, Column Display Index: 2\").And(cf.ByControlType(ControlType.Custom)))",
+          "appium": "driver.FindElement(MobileBy.AccessibilityId(\"SO-1001\")).FindElement(By.XPath(\".//Custom[@Name='Item: Order { OrderNumber = SO-1001, Customer = Contoso }, Column Display Index: 2']\"))"
+        },
+        {
+          "rank": 2,
+          "strength": "medium",
+          "confidence": 0.5,
+          "description": "Name=\"Item: Order { OrderNumber = SO-1001, Customer = Contoso }, Column Display Index: 2\" + ControlType=Custom (window \"OrdersWindow\")",
+          "reason": "The name is the text the user sees, so this breaks if the wording changes or the app is translated.",
+          "query": {
+            "name": "Item: Order { OrderNumber = SO-1001, Customer = Contoso }, Column Display Index: 2",
+            "controlType": "Custom",
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindFirstDescendant(cf => cf.ByName(\"Item: Order { OrderNumber = SO-1001, Customer = Contoso }, Column Display Index: 2\").And(cf.ByControlType(ControlType.Custom)))",
+          "appium": "driver.FindElement(By.XPath(\"//Custom[@Name='Item: Order { OrderNumber = SO-1001, Customer = Contoso }, Column Display Index: 2']\"))"
+        },
+        {
+          "rank": 3,
+          "strength": "low",
+          "confidence": 0.2,
+          "description": "ControlType=Custom, match #3 (window \"OrdersWindow\")",
+          "reason": "The 3rd Custom on the window. Breaks as soon as a Custom is added, removed or moved. Use only as a last resort.",
+          "query": {
+            "controlType": "Custom",
+            "index": 3,
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindAllDescendants(cf => cf.ByControlType(ControlType.Custom))[2]",
+          "appium": "driver.FindElement(By.XPath(\"(//Custom)[3]\"))"
+        }
+      ]
+    },
+    {
+      "screen": "OrdersWindow",
+      "element": "Button \"View\"",
+      "controlType": "Button",
+      "name": "View",
+      "note": "Add an AutomationId",
+      "locators": [
+        {
+          "rank": 1,
+          "strength": "medium",
+          "confidence": 0.6,
+          "description": "inside \"SO-1001\": Name=\"View\" + ControlType=Button (window \"OrdersWindow\")",
+          "reason": "Looks inside \"SO-1001\" (DataItem) first, where this element's name is unique. The name is shown text, so it changes if the wording or language changes.",
+          "query": {
+            "name": "View",
+            "controlType": "Button",
+            "within": "SO-1001",
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindFirstDescendant(cf => cf.ByAutomationId(\"SO-1001\")).FindFirstDescendant(cf => cf.ByName(\"View\").And(cf.ByControlType(ControlType.Button)))",
+          "appium": "driver.FindElement(MobileBy.AccessibilityId(\"SO-1001\")).FindElement(By.XPath(\".//Button[@Name='View']\"))"
+        },
+        {
+          "rank": 2,
+          "strength": "low",
+          "confidence": 0.2,
+          "description": "ControlType=Button, match #14 (window \"OrdersWindow\")",
+          "reason": "The 14th Button on the window. Breaks as soon as a Button is added, removed or moved. Use only as a last resort.",
+          "query": {
+            "controlType": "Button",
+            "index": 14,
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindAllDescendants(cf => cf.ByControlType(ControlType.Button))[13]",
+          "appium": "driver.FindElement(By.XPath(\"(//Button)[14]\"))"
+        }
+      ]
+    },
+    {
+      "screen": "OrdersWindow",
+      "element": "DataItem \"Order { OrderNumber = SO-1002, Customer = Fabrikam }\" #SO-1002",
+      "controlType": "DataItem",
+      "automationId": "SO-1002",
+      "name": "Order { OrderNumber = SO-1002, Customer = Fabrikam }",
+      "locators": [
+        {
+          "rank": 1,
+          "strength": "high",
+          "confidence": 0.95,
+          "description": "AutomationId=\"SO-1002\" (window \"OrdersWindow\")",
+          "reason": "The AutomationId is unique on this window and looks meaningful. IDs don't change when the text, the language or the layout changes.",
+          "query": {
+            "automationId": "SO-1002",
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindFirstDescendant(cf => cf.ByAutomationId(\"SO-1002\"))",
+          "appium": "driver.FindElement(MobileBy.AccessibilityId(\"SO-1002\"))"
+        },
+        {
+          "rank": 2,
+          "strength": "medium",
+          "confidence": 0.5,
+          "description": "Name=\"Order { OrderNumber = SO-1002, Customer = Fabrikam }\" + ControlType=DataItem (window \"OrdersWindow\")",
+          "reason": "The name is the text the user sees, so this breaks if the wording changes or the app is translated.",
+          "query": {
+            "name": "Order { OrderNumber = SO-1002, Customer = Fabrikam }",
+            "controlType": "DataItem",
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindFirstDescendant(cf => cf.ByName(\"Order { OrderNumber = SO-1002, Customer = Fabrikam }\").And(cf.ByControlType(ControlType.DataItem)))",
+          "appium": "driver.FindElement(By.XPath(\"//DataItem[@Name='Order { OrderNumber = SO-1002, Customer = Fabrikam }']\"))"
+        },
+        {
+          "rank": 3,
+          "strength": "low",
+          "confidence": 0.2,
+          "description": "ControlType=DataItem, match #2 (window \"OrdersWindow\")",
+          "reason": "The 2nd DataItem on the window. Breaks as soon as a DataItem is added, removed or moved. Use only as a last resort.",
+          "query": {
+            "controlType": "DataItem",
+            "index": 2,
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindAllDescendants(cf => cf.ByControlType(ControlType.DataItem))[1]",
+          "appium": "driver.FindElement(By.XPath(\"(//DataItem)[2]\"))"
+        }
+      ]
+    },
+    {
+      "screen": "OrdersWindow",
+      "element": "Custom(DataGridCell) \"SO-1002\"",
+      "controlType": "Custom",
+      "name": "SO-1002",
+      "note": "Add an AutomationId",
+      "locators": [
+        {
+          "rank": 1,
+          "strength": "medium",
+          "confidence": 0.6,
+          "description": "inside \"SO-1002\": Name=\"SO-1002\" + ControlType=Custom (window \"OrdersWindow\")",
+          "reason": "Looks inside \"SO-1002\" (DataItem) first, where this element's name is unique. The name is shown text, so it changes if the wording or language changes.",
+          "query": {
+            "name": "SO-1002",
+            "controlType": "Custom",
+            "within": "SO-1002",
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindFirstDescendant(cf => cf.ByAutomationId(\"SO-1002\")).FindFirstDescendant(cf => cf.ByName(\"SO-1002\").And(cf.ByControlType(ControlType.Custom)))",
+          "appium": "driver.FindElement(MobileBy.AccessibilityId(\"SO-1002\")).FindElement(By.XPath(\".//Custom[@Name='SO-1002']\"))"
+        },
+        {
+          "rank": 2,
+          "strength": "medium",
+          "confidence": 0.5,
+          "description": "Name=\"SO-1002\" + ControlType=Custom (window \"OrdersWindow\")",
+          "reason": "The name is the text the user sees, so this breaks if the wording changes or the app is translated.",
+          "query": {
+            "name": "SO-1002",
+            "controlType": "Custom",
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindFirstDescendant(cf => cf.ByName(\"SO-1002\").And(cf.ByControlType(ControlType.Custom)))",
+          "appium": "driver.FindElement(By.XPath(\"//Custom[@Name='SO-1002']\"))"
+        },
+        {
+          "rank": 3,
+          "strength": "low",
+          "confidence": 0.2,
+          "description": "ControlType=Custom, match #4 (window \"OrdersWindow\")",
+          "reason": "The 4th Custom on the window. Breaks as soon as a Custom is added, removed or moved. Use only as a last resort.",
+          "query": {
+            "controlType": "Custom",
+            "index": 4,
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindAllDescendants(cf => cf.ByControlType(ControlType.Custom))[3]",
+          "appium": "driver.FindElement(By.XPath(\"(//Custom)[4]\"))"
+        }
+      ]
+    },
+    {
+      "screen": "OrdersWindow",
+      "element": "Text \"SO-1002\"",
+      "controlType": "Text",
+      "name": "SO-1002",
+      "note": "Add an AutomationId",
+      "locators": [
+        {
+          "rank": 1,
+          "strength": "medium",
+          "confidence": 0.6,
+          "description": "inside \"SO-1002\": Name=\"SO-1002\" + ControlType=Text (window \"OrdersWindow\")",
+          "reason": "Looks inside \"SO-1002\" (DataItem) first, where this element's name is unique. The name is shown text, so it changes if the wording or language changes.",
+          "query": {
+            "name": "SO-1002",
+            "controlType": "Text",
+            "within": "SO-1002",
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindFirstDescendant(cf => cf.ByAutomationId(\"SO-1002\")).FindFirstDescendant(cf => cf.ByName(\"SO-1002\").And(cf.ByControlType(ControlType.Text)))",
+          "appium": "driver.FindElement(MobileBy.AccessibilityId(\"SO-1002\")).FindElement(By.XPath(\".//Text[@Name='SO-1002']\"))"
+        },
+        {
+          "rank": 2,
+          "strength": "low",
+          "confidence": 0.2,
+          "description": "ControlType=Text, match #25 (window \"OrdersWindow\")",
+          "reason": "The 25th Text on the window. Breaks as soon as a Text is added, removed or moved. Use only as a last resort.",
+          "query": {
+            "controlType": "Text",
+            "index": 25,
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindAllDescendants(cf => cf.ByControlType(ControlType.Text))[24]",
+          "appium": "driver.FindElement(By.XPath(\"(//Text)[25]\"))"
+        }
+      ]
+    },
+    {
+      "screen": "OrdersWindow",
+      "element": "Custom(DataGridCell) \"Fabrikam\"",
+      "controlType": "Custom",
+      "name": "Fabrikam",
+      "note": "Add an AutomationId",
+      "locators": [
+        {
+          "rank": 1,
+          "strength": "medium",
+          "confidence": 0.6,
+          "description": "inside \"SO-1002\": Name=\"Fabrikam\" + ControlType=Custom (window \"OrdersWindow\")",
+          "reason": "Looks inside \"SO-1002\" (DataItem) first, where this element's name is unique. The name is shown text, so it changes if the wording or language changes.",
+          "query": {
+            "name": "Fabrikam",
+            "controlType": "Custom",
+            "within": "SO-1002",
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindFirstDescendant(cf => cf.ByAutomationId(\"SO-1002\")).FindFirstDescendant(cf => cf.ByName(\"Fabrikam\").And(cf.ByControlType(ControlType.Custom)))",
+          "appium": "driver.FindElement(MobileBy.AccessibilityId(\"SO-1002\")).FindElement(By.XPath(\".//Custom[@Name='Fabrikam']\"))"
+        },
+        {
+          "rank": 2,
+          "strength": "medium",
+          "confidence": 0.5,
+          "description": "Name=\"Fabrikam\" + ControlType=Custom (window \"OrdersWindow\")",
+          "reason": "The name is the text the user sees, so this breaks if the wording changes or the app is translated.",
+          "query": {
+            "name": "Fabrikam",
+            "controlType": "Custom",
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindFirstDescendant(cf => cf.ByName(\"Fabrikam\").And(cf.ByControlType(ControlType.Custom)))",
+          "appium": "driver.FindElement(By.XPath(\"//Custom[@Name='Fabrikam']\"))"
+        },
+        {
+          "rank": 3,
+          "strength": "low",
+          "confidence": 0.2,
+          "description": "ControlType=Custom, match #5 (window \"OrdersWindow\")",
+          "reason": "The 5th Custom on the window. Breaks as soon as a Custom is added, removed or moved. Use only as a last resort.",
+          "query": {
+            "controlType": "Custom",
+            "index": 5,
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindAllDescendants(cf => cf.ByControlType(ControlType.Custom))[4]",
+          "appium": "driver.FindElement(By.XPath(\"(//Custom)[5]\"))"
+        }
+      ]
+    },
+    {
+      "screen": "OrdersWindow",
+      "element": "Text \"Fabrikam\"",
+      "controlType": "Text",
+      "name": "Fabrikam",
+      "note": "Add an AutomationId",
+      "locators": [
+        {
+          "rank": 1,
+          "strength": "medium",
+          "confidence": 0.6,
+          "description": "inside \"SO-1002\": Name=\"Fabrikam\" + ControlType=Text (window \"OrdersWindow\")",
+          "reason": "Looks inside \"SO-1002\" (DataItem) first, where this element's name is unique. The name is shown text, so it changes if the wording or language changes.",
+          "query": {
+            "name": "Fabrikam",
+            "controlType": "Text",
+            "within": "SO-1002",
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindFirstDescendant(cf => cf.ByAutomationId(\"SO-1002\")).FindFirstDescendant(cf => cf.ByName(\"Fabrikam\").And(cf.ByControlType(ControlType.Text)))",
+          "appium": "driver.FindElement(MobileBy.AccessibilityId(\"SO-1002\")).FindElement(By.XPath(\".//Text[@Name='Fabrikam']\"))"
+        },
+        {
+          "rank": 2,
+          "strength": "medium",
+          "confidence": 0.5,
+          "description": "Name=\"Fabrikam\" + ControlType=Text (window \"OrdersWindow\")",
+          "reason": "The name is the text the user sees, so this breaks if the wording changes or the app is translated.",
+          "query": {
+            "name": "Fabrikam",
+            "controlType": "Text",
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindFirstDescendant(cf => cf.ByName(\"Fabrikam\").And(cf.ByControlType(ControlType.Text)))",
+          "appium": "driver.FindElement(By.XPath(\"//Text[@Name='Fabrikam']\"))"
+        },
+        {
+          "rank": 3,
+          "strength": "low",
+          "confidence": 0.2,
+          "description": "ControlType=Text, match #26 (window \"OrdersWindow\")",
+          "reason": "The 26th Text on the window. Breaks as soon as a Text is added, removed or moved. Use only as a last resort.",
+          "query": {
+            "controlType": "Text",
+            "index": 26,
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindAllDescendants(cf => cf.ByControlType(ControlType.Text))[25]",
+          "appium": "driver.FindElement(By.XPath(\"(//Text)[26]\"))"
+        }
+      ]
+    },
+    {
+      "screen": "OrdersWindow",
+      "element": "Custom(DataGridCell) \"Item: Order { OrderNumber = SO-1002, Customer = Fabrikam },…\"",
+      "controlType": "Custom",
+      "name": "Item: Order { OrderNumber = SO-1002, Customer = Fabrikam }, Column Display Index: 2",
+      "note": "Add an AutomationId",
+      "locators": [
+        {
+          "rank": 1,
+          "strength": "medium",
+          "confidence": 0.6,
+          "description": "inside \"SO-1002\": Name=\"Item: Order { OrderNumber = SO-1002, Customer = Fabrikam }, Column Display Index: 2\" + ControlType=Custom (window \"OrdersWindow\")",
+          "reason": "Looks inside \"SO-1002\" (DataItem) first, where this element's name is unique. The name is shown text, so it changes if the wording or language changes.",
+          "query": {
+            "name": "Item: Order { OrderNumber = SO-1002, Customer = Fabrikam }, Column Display Index: 2",
+            "controlType": "Custom",
+            "within": "SO-1002",
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindFirstDescendant(cf => cf.ByAutomationId(\"SO-1002\")).FindFirstDescendant(cf => cf.ByName(\"Item: Order { OrderNumber = SO-1002, Customer = Fabrikam }, Column Display Index: 2\").And(cf.ByControlType(ControlType.Custom)))",
+          "appium": "driver.FindElement(MobileBy.AccessibilityId(\"SO-1002\")).FindElement(By.XPath(\".//Custom[@Name='Item: Order { OrderNumber = SO-1002, Customer = Fabrikam }, Column Display Index: 2']\"))"
+        },
+        {
+          "rank": 2,
+          "strength": "medium",
+          "confidence": 0.5,
+          "description": "Name=\"Item: Order { OrderNumber = SO-1002, Customer = Fabrikam }, Column Display Index: 2\" + ControlType=Custom (window \"OrdersWindow\")",
+          "reason": "The name is the text the user sees, so this breaks if the wording changes or the app is translated.",
+          "query": {
+            "name": "Item: Order { OrderNumber = SO-1002, Customer = Fabrikam }, Column Display Index: 2",
+            "controlType": "Custom",
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindFirstDescendant(cf => cf.ByName(\"Item: Order { OrderNumber = SO-1002, Customer = Fabrikam }, Column Display Index: 2\").And(cf.ByControlType(ControlType.Custom)))",
+          "appium": "driver.FindElement(By.XPath(\"//Custom[@Name='Item: Order { OrderNumber = SO-1002, Customer = Fabrikam }, Column Display Index: 2']\"))"
+        },
+        {
+          "rank": 3,
+          "strength": "low",
+          "confidence": 0.2,
+          "description": "ControlType=Custom, match #6 (window \"OrdersWindow\")",
+          "reason": "The 6th Custom on the window. Breaks as soon as a Custom is added, removed or moved. Use only as a last resort.",
+          "query": {
+            "controlType": "Custom",
+            "index": 6,
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindAllDescendants(cf => cf.ByControlType(ControlType.Custom))[5]",
+          "appium": "driver.FindElement(By.XPath(\"(//Custom)[6]\"))"
+        }
+      ]
+    },
+    {
+      "screen": "OrdersWindow",
+      "element": "Button \"View\"",
+      "controlType": "Button",
+      "name": "View",
+      "note": "Add an AutomationId",
+      "locators": [
+        {
+          "rank": 1,
+          "strength": "medium",
+          "confidence": 0.6,
+          "description": "inside \"SO-1002\": Name=\"View\" + ControlType=Button (window \"OrdersWindow\")",
+          "reason": "Looks inside \"SO-1002\" (DataItem) first, where this element's name is unique. The name is shown text, so it changes if the wording or language changes.",
+          "query": {
+            "name": "View",
+            "controlType": "Button",
+            "within": "SO-1002",
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindFirstDescendant(cf => cf.ByAutomationId(\"SO-1002\")).FindFirstDescendant(cf => cf.ByName(\"View\").And(cf.ByControlType(ControlType.Button)))",
+          "appium": "driver.FindElement(MobileBy.AccessibilityId(\"SO-1002\")).FindElement(By.XPath(\".//Button[@Name='View']\"))"
+        },
+        {
+          "rank": 2,
+          "strength": "low",
+          "confidence": 0.2,
+          "description": "ControlType=Button, match #15 (window \"OrdersWindow\")",
+          "reason": "The 15th Button on the window. Breaks as soon as a Button is added, removed or moved. Use only as a last resort.",
+          "query": {
+            "controlType": "Button",
+            "index": 15,
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindAllDescendants(cf => cf.ByControlType(ControlType.Button))[14]",
+          "appium": "driver.FindElement(By.XPath(\"(//Button)[15]\"))"
+        }
+      ]
+    },
+    {
+      "screen": "OrdersWindow",
+      "element": "DataItem \"Order { OrderNumber = SO-1003, Customer = Northwind }\" #SO-1003",
+      "controlType": "DataItem",
+      "automationId": "SO-1003",
+      "name": "Order { OrderNumber = SO-1003, Customer = Northwind }",
+      "locators": [
+        {
+          "rank": 1,
+          "strength": "high",
+          "confidence": 0.95,
+          "description": "AutomationId=\"SO-1003\" (window \"OrdersWindow\")",
+          "reason": "The AutomationId is unique on this window and looks meaningful. IDs don't change when the text, the language or the layout changes.",
+          "query": {
+            "automationId": "SO-1003",
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindFirstDescendant(cf => cf.ByAutomationId(\"SO-1003\"))",
+          "appium": "driver.FindElement(MobileBy.AccessibilityId(\"SO-1003\"))"
+        },
+        {
+          "rank": 2,
+          "strength": "medium",
+          "confidence": 0.5,
+          "description": "Name=\"Order { OrderNumber = SO-1003, Customer = Northwind }\" + ControlType=DataItem (window \"OrdersWindow\")",
+          "reason": "The name is the text the user sees, so this breaks if the wording changes or the app is translated.",
+          "query": {
+            "name": "Order { OrderNumber = SO-1003, Customer = Northwind }",
+            "controlType": "DataItem",
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindFirstDescendant(cf => cf.ByName(\"Order { OrderNumber = SO-1003, Customer = Northwind }\").And(cf.ByControlType(ControlType.DataItem)))",
+          "appium": "driver.FindElement(By.XPath(\"//DataItem[@Name='Order { OrderNumber = SO-1003, Customer = Northwind }']\"))"
+        },
+        {
+          "rank": 3,
+          "strength": "low",
+          "confidence": 0.2,
+          "description": "ControlType=DataItem, match #3 (window \"OrdersWindow\")",
+          "reason": "The 3rd DataItem on the window. Breaks as soon as a DataItem is added, removed or moved. Use only as a last resort.",
+          "query": {
+            "controlType": "DataItem",
+            "index": 3,
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindAllDescendants(cf => cf.ByControlType(ControlType.DataItem))[2]",
+          "appium": "driver.FindElement(By.XPath(\"(//DataItem)[3]\"))"
+        }
+      ]
+    },
+    {
+      "screen": "OrdersWindow",
+      "element": "Custom(DataGridCell) \"SO-1003\"",
+      "controlType": "Custom",
+      "name": "SO-1003",
+      "note": "Add an AutomationId",
+      "locators": [
+        {
+          "rank": 1,
+          "strength": "medium",
+          "confidence": 0.6,
+          "description": "inside \"SO-1003\": Name=\"SO-1003\" + ControlType=Custom (window \"OrdersWindow\")",
+          "reason": "Looks inside \"SO-1003\" (DataItem) first, where this element's name is unique. The name is shown text, so it changes if the wording or language changes.",
+          "query": {
+            "name": "SO-1003",
+            "controlType": "Custom",
+            "within": "SO-1003",
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindFirstDescendant(cf => cf.ByAutomationId(\"SO-1003\")).FindFirstDescendant(cf => cf.ByName(\"SO-1003\").And(cf.ByControlType(ControlType.Custom)))",
+          "appium": "driver.FindElement(MobileBy.AccessibilityId(\"SO-1003\")).FindElement(By.XPath(\".//Custom[@Name='SO-1003']\"))"
+        },
+        {
+          "rank": 2,
+          "strength": "medium",
+          "confidence": 0.5,
+          "description": "Name=\"SO-1003\" + ControlType=Custom (window \"OrdersWindow\")",
+          "reason": "The name is the text the user sees, so this breaks if the wording changes or the app is translated.",
+          "query": {
+            "name": "SO-1003",
+            "controlType": "Custom",
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindFirstDescendant(cf => cf.ByName(\"SO-1003\").And(cf.ByControlType(ControlType.Custom)))",
+          "appium": "driver.FindElement(By.XPath(\"//Custom[@Name='SO-1003']\"))"
+        },
+        {
+          "rank": 3,
+          "strength": "low",
+          "confidence": 0.2,
+          "description": "ControlType=Custom, match #7 (window \"OrdersWindow\")",
+          "reason": "The 7th Custom on the window. Breaks as soon as a Custom is added, removed or moved. Use only as a last resort.",
+          "query": {
+            "controlType": "Custom",
+            "index": 7,
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindAllDescendants(cf => cf.ByControlType(ControlType.Custom))[6]",
+          "appium": "driver.FindElement(By.XPath(\"(//Custom)[7]\"))"
+        }
+      ]
+    },
+    {
+      "screen": "OrdersWindow",
+      "element": "Text \"SO-1003\"",
+      "controlType": "Text",
+      "name": "SO-1003",
+      "note": "Add an AutomationId",
+      "locators": [
+        {
+          "rank": 1,
+          "strength": "medium",
+          "confidence": 0.6,
+          "description": "inside \"SO-1003\": Name=\"SO-1003\" + ControlType=Text (window \"OrdersWindow\")",
+          "reason": "Looks inside \"SO-1003\" (DataItem) first, where this element's name is unique. The name is shown text, so it changes if the wording or language changes.",
+          "query": {
+            "name": "SO-1003",
+            "controlType": "Text",
+            "within": "SO-1003",
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindFirstDescendant(cf => cf.ByAutomationId(\"SO-1003\")).FindFirstDescendant(cf => cf.ByName(\"SO-1003\").And(cf.ByControlType(ControlType.Text)))",
+          "appium": "driver.FindElement(MobileBy.AccessibilityId(\"SO-1003\")).FindElement(By.XPath(\".//Text[@Name='SO-1003']\"))"
+        },
+        {
+          "rank": 2,
+          "strength": "low",
+          "confidence": 0.2,
+          "description": "ControlType=Text, match #28 (window \"OrdersWindow\")",
+          "reason": "The 28th Text on the window. Breaks as soon as a Text is added, removed or moved. Use only as a last resort.",
+          "query": {
+            "controlType": "Text",
+            "index": 28,
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindAllDescendants(cf => cf.ByControlType(ControlType.Text))[27]",
+          "appium": "driver.FindElement(By.XPath(\"(//Text)[28]\"))"
+        }
+      ]
+    },
+    {
+      "screen": "OrdersWindow",
+      "element": "Custom(DataGridCell) \"Northwind\"",
+      "controlType": "Custom",
+      "name": "Northwind",
+      "note": "Add an AutomationId",
+      "locators": [
+        {
+          "rank": 1,
+          "strength": "medium",
+          "confidence": 0.6,
+          "description": "inside \"SO-1003\": Name=\"Northwind\" + ControlType=Custom (window \"OrdersWindow\")",
+          "reason": "Looks inside \"SO-1003\" (DataItem) first, where this element's name is unique. The name is shown text, so it changes if the wording or language changes.",
+          "query": {
+            "name": "Northwind",
+            "controlType": "Custom",
+            "within": "SO-1003",
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindFirstDescendant(cf => cf.ByAutomationId(\"SO-1003\")).FindFirstDescendant(cf => cf.ByName(\"Northwind\").And(cf.ByControlType(ControlType.Custom)))",
+          "appium": "driver.FindElement(MobileBy.AccessibilityId(\"SO-1003\")).FindElement(By.XPath(\".//Custom[@Name='Northwind']\"))"
+        },
+        {
+          "rank": 2,
+          "strength": "medium",
+          "confidence": 0.5,
+          "description": "Name=\"Northwind\" + ControlType=Custom (window \"OrdersWindow\")",
+          "reason": "The name is the text the user sees, so this breaks if the wording changes or the app is translated.",
+          "query": {
+            "name": "Northwind",
+            "controlType": "Custom",
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindFirstDescendant(cf => cf.ByName(\"Northwind\").And(cf.ByControlType(ControlType.Custom)))",
+          "appium": "driver.FindElement(By.XPath(\"//Custom[@Name='Northwind']\"))"
+        },
+        {
+          "rank": 3,
+          "strength": "low",
+          "confidence": 0.2,
+          "description": "ControlType=Custom, match #8 (window \"OrdersWindow\")",
+          "reason": "The 8th Custom on the window. Breaks as soon as a Custom is added, removed or moved. Use only as a last resort.",
+          "query": {
+            "controlType": "Custom",
+            "index": 8,
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindAllDescendants(cf => cf.ByControlType(ControlType.Custom))[7]",
+          "appium": "driver.FindElement(By.XPath(\"(//Custom)[8]\"))"
+        }
+      ]
+    },
+    {
+      "screen": "OrdersWindow",
+      "element": "Text \"Northwind\"",
+      "controlType": "Text",
+      "name": "Northwind",
+      "note": "Add an AutomationId",
+      "locators": [
+        {
+          "rank": 1,
+          "strength": "medium",
+          "confidence": 0.6,
+          "description": "inside \"SO-1003\": Name=\"Northwind\" + ControlType=Text (window \"OrdersWindow\")",
+          "reason": "Looks inside \"SO-1003\" (DataItem) first, where this element's name is unique. The name is shown text, so it changes if the wording or language changes.",
+          "query": {
+            "name": "Northwind",
+            "controlType": "Text",
+            "within": "SO-1003",
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindFirstDescendant(cf => cf.ByAutomationId(\"SO-1003\")).FindFirstDescendant(cf => cf.ByName(\"Northwind\").And(cf.ByControlType(ControlType.Text)))",
+          "appium": "driver.FindElement(MobileBy.AccessibilityId(\"SO-1003\")).FindElement(By.XPath(\".//Text[@Name='Northwind']\"))"
+        },
+        {
+          "rank": 2,
+          "strength": "medium",
+          "confidence": 0.5,
+          "description": "Name=\"Northwind\" + ControlType=Text (window \"OrdersWindow\")",
+          "reason": "The name is the text the user sees, so this breaks if the wording changes or the app is translated.",
+          "query": {
+            "name": "Northwind",
+            "controlType": "Text",
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindFirstDescendant(cf => cf.ByName(\"Northwind\").And(cf.ByControlType(ControlType.Text)))",
+          "appium": "driver.FindElement(By.XPath(\"//Text[@Name='Northwind']\"))"
+        },
+        {
+          "rank": 3,
+          "strength": "low",
+          "confidence": 0.2,
+          "description": "ControlType=Text, match #29 (window \"OrdersWindow\")",
+          "reason": "The 29th Text on the window. Breaks as soon as a Text is added, removed or moved. Use only as a last resort.",
+          "query": {
+            "controlType": "Text",
+            "index": 29,
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindAllDescendants(cf => cf.ByControlType(ControlType.Text))[28]",
+          "appium": "driver.FindElement(By.XPath(\"(//Text)[29]\"))"
+        }
+      ]
+    },
+    {
+      "screen": "OrdersWindow",
+      "element": "Custom(DataGridCell) \"Item: Order { OrderNumber = SO-1003, Customer = Northwind }…\"",
+      "controlType": "Custom",
+      "name": "Item: Order { OrderNumber = SO-1003, Customer = Northwind }, Column Display Index: 2",
+      "note": "Add an AutomationId",
+      "locators": [
+        {
+          "rank": 1,
+          "strength": "medium",
+          "confidence": 0.6,
+          "description": "inside \"SO-1003\": Name=\"Item: Order { OrderNumber = SO-1003, Customer = Northwind }, Column Display Index: 2\" + ControlType=Custom (window \"OrdersWindow\")",
+          "reason": "Looks inside \"SO-1003\" (DataItem) first, where this element's name is unique. The name is shown text, so it changes if the wording or language changes.",
+          "query": {
+            "name": "Item: Order { OrderNumber = SO-1003, Customer = Northwind }, Column Display Index: 2",
+            "controlType": "Custom",
+            "within": "SO-1003",
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindFirstDescendant(cf => cf.ByAutomationId(\"SO-1003\")).FindFirstDescendant(cf => cf.ByName(\"Item: Order { OrderNumber = SO-1003, Customer = Northwind }, Column Display Index: 2\").And(cf.ByControlType(ControlType.Custom)))",
+          "appium": "driver.FindElement(MobileBy.AccessibilityId(\"SO-1003\")).FindElement(By.XPath(\".//Custom[@Name='Item: Order { OrderNumber = SO-1003, Customer = Northwind }, Column Display Index: 2']\"))"
+        },
+        {
+          "rank": 2,
+          "strength": "medium",
+          "confidence": 0.5,
+          "description": "Name=\"Item: Order { OrderNumber = SO-1003, Customer = Northwind }, Column Display Index: 2\" + ControlType=Custom (window \"OrdersWindow\")",
+          "reason": "The name is the text the user sees, so this breaks if the wording changes or the app is translated.",
+          "query": {
+            "name": "Item: Order { OrderNumber = SO-1003, Customer = Northwind }, Column Display Index: 2",
+            "controlType": "Custom",
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindFirstDescendant(cf => cf.ByName(\"Item: Order { OrderNumber = SO-1003, Customer = Northwind }, Column Display Index: 2\").And(cf.ByControlType(ControlType.Custom)))",
+          "appium": "driver.FindElement(By.XPath(\"//Custom[@Name='Item: Order { OrderNumber = SO-1003, Customer = Northwind }, Column Display Index: 2']\"))"
+        },
+        {
+          "rank": 3,
+          "strength": "low",
+          "confidence": 0.2,
+          "description": "ControlType=Custom, match #9 (window \"OrdersWindow\")",
+          "reason": "The 9th Custom on the window. Breaks as soon as a Custom is added, removed or moved. Use only as a last resort.",
+          "query": {
+            "controlType": "Custom",
+            "index": 9,
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindAllDescendants(cf => cf.ByControlType(ControlType.Custom))[8]",
+          "appium": "driver.FindElement(By.XPath(\"(//Custom)[9]\"))"
+        }
+      ]
+    },
+    {
+      "screen": "OrdersWindow",
+      "element": "Button \"View\"",
+      "controlType": "Button",
+      "name": "View",
+      "note": "Add an AutomationId",
+      "locators": [
+        {
+          "rank": 1,
+          "strength": "medium",
+          "confidence": 0.6,
+          "description": "inside \"SO-1003\": Name=\"View\" + ControlType=Button (window \"OrdersWindow\")",
+          "reason": "Looks inside \"SO-1003\" (DataItem) first, where this element's name is unique. The name is shown text, so it changes if the wording or language changes.",
+          "query": {
+            "name": "View",
+            "controlType": "Button",
+            "within": "SO-1003",
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindFirstDescendant(cf => cf.ByAutomationId(\"SO-1003\")).FindFirstDescendant(cf => cf.ByName(\"View\").And(cf.ByControlType(ControlType.Button)))",
+          "appium": "driver.FindElement(MobileBy.AccessibilityId(\"SO-1003\")).FindElement(By.XPath(\".//Button[@Name='View']\"))"
+        },
+        {
+          "rank": 2,
+          "strength": "low",
+          "confidence": 0.2,
+          "description": "ControlType=Button, match #16 (window \"OrdersWindow\")",
+          "reason": "The 16th Button on the window. Breaks as soon as a Button is added, removed or moved. Use only as a last resort.",
+          "query": {
+            "controlType": "Button",
+            "index": 16,
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindAllDescendants(cf => cf.ByControlType(ControlType.Button))[15]",
+          "appium": "driver.FindElement(By.XPath(\"(//Button)[16]\"))"
+        }
+      ]
+    },
+    {
+      "screen": "OrdersWindow",
+      "element": "DataItem \"Order { OrderNumber = SO-1004, Customer = Adventure Works }\" #SO-1004",
+      "controlType": "DataItem",
+      "automationId": "SO-1004",
+      "name": "Order { OrderNumber = SO-1004, Customer = Adventure Works }",
+      "locators": [
+        {
+          "rank": 1,
+          "strength": "high",
+          "confidence": 0.95,
+          "description": "AutomationId=\"SO-1004\" (window \"OrdersWindow\")",
+          "reason": "The AutomationId is unique on this window and looks meaningful. IDs don't change when the text, the language or the layout changes.",
+          "query": {
+            "automationId": "SO-1004",
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindFirstDescendant(cf => cf.ByAutomationId(\"SO-1004\"))",
+          "appium": "driver.FindElement(MobileBy.AccessibilityId(\"SO-1004\"))"
+        },
+        {
+          "rank": 2,
+          "strength": "medium",
+          "confidence": 0.5,
+          "description": "Name=\"Order { OrderNumber = SO-1004, Customer = Adventure Works }\" + ControlType=DataItem (window \"OrdersWindow\")",
+          "reason": "The name is the text the user sees, so this breaks if the wording changes or the app is translated.",
+          "query": {
+            "name": "Order { OrderNumber = SO-1004, Customer = Adventure Works }",
+            "controlType": "DataItem",
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindFirstDescendant(cf => cf.ByName(\"Order { OrderNumber = SO-1004, Customer = Adventure Works }\").And(cf.ByControlType(ControlType.DataItem)))",
+          "appium": "driver.FindElement(By.XPath(\"//DataItem[@Name='Order { OrderNumber = SO-1004, Customer = Adventure Works }']\"))"
+        },
+        {
+          "rank": 3,
+          "strength": "low",
+          "confidence": 0.2,
+          "description": "ControlType=DataItem, match #4 (window \"OrdersWindow\")",
+          "reason": "The 4th DataItem on the window. Breaks as soon as a DataItem is added, removed or moved. Use only as a last resort.",
+          "query": {
+            "controlType": "DataItem",
+            "index": 4,
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindAllDescendants(cf => cf.ByControlType(ControlType.DataItem))[3]",
+          "appium": "driver.FindElement(By.XPath(\"(//DataItem)[4]\"))"
+        }
+      ]
+    },
+    {
+      "screen": "OrdersWindow",
+      "element": "Custom(DataGridCell) \"SO-1004\"",
+      "controlType": "Custom",
+      "name": "SO-1004",
+      "note": "Add an AutomationId",
+      "locators": [
+        {
+          "rank": 1,
+          "strength": "medium",
+          "confidence": 0.6,
+          "description": "inside \"SO-1004\": Name=\"SO-1004\" + ControlType=Custom (window \"OrdersWindow\")",
+          "reason": "Looks inside \"SO-1004\" (DataItem) first, where this element's name is unique. The name is shown text, so it changes if the wording or language changes.",
+          "query": {
+            "name": "SO-1004",
+            "controlType": "Custom",
+            "within": "SO-1004",
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindFirstDescendant(cf => cf.ByAutomationId(\"SO-1004\")).FindFirstDescendant(cf => cf.ByName(\"SO-1004\").And(cf.ByControlType(ControlType.Custom)))",
+          "appium": "driver.FindElement(MobileBy.AccessibilityId(\"SO-1004\")).FindElement(By.XPath(\".//Custom[@Name='SO-1004']\"))"
+        },
+        {
+          "rank": 2,
+          "strength": "medium",
+          "confidence": 0.5,
+          "description": "Name=\"SO-1004\" + ControlType=Custom (window \"OrdersWindow\")",
+          "reason": "The name is the text the user sees, so this breaks if the wording changes or the app is translated.",
+          "query": {
+            "name": "SO-1004",
+            "controlType": "Custom",
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindFirstDescendant(cf => cf.ByName(\"SO-1004\").And(cf.ByControlType(ControlType.Custom)))",
+          "appium": "driver.FindElement(By.XPath(\"//Custom[@Name='SO-1004']\"))"
+        },
+        {
+          "rank": 3,
+          "strength": "low",
+          "confidence": 0.2,
+          "description": "ControlType=Custom, match #10 (window \"OrdersWindow\")",
+          "reason": "The 10th Custom on the window. Breaks as soon as a Custom is added, removed or moved. Use only as a last resort.",
+          "query": {
+            "controlType": "Custom",
+            "index": 10,
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindAllDescendants(cf => cf.ByControlType(ControlType.Custom))[9]",
+          "appium": "driver.FindElement(By.XPath(\"(//Custom)[10]\"))"
+        }
+      ]
+    },
+    {
+      "screen": "OrdersWindow",
+      "element": "Text \"SO-1004\"",
+      "controlType": "Text",
+      "name": "SO-1004",
+      "note": "Add an AutomationId",
+      "locators": [
+        {
+          "rank": 1,
+          "strength": "medium",
+          "confidence": 0.6,
+          "description": "inside \"SO-1004\": Name=\"SO-1004\" + ControlType=Text (window \"OrdersWindow\")",
+          "reason": "Looks inside \"SO-1004\" (DataItem) first, where this element's name is unique. The name is shown text, so it changes if the wording or language changes.",
+          "query": {
+            "name": "SO-1004",
+            "controlType": "Text",
+            "within": "SO-1004",
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindFirstDescendant(cf => cf.ByAutomationId(\"SO-1004\")).FindFirstDescendant(cf => cf.ByName(\"SO-1004\").And(cf.ByControlType(ControlType.Text)))",
+          "appium": "driver.FindElement(MobileBy.AccessibilityId(\"SO-1004\")).FindElement(By.XPath(\".//Text[@Name='SO-1004']\"))"
+        },
+        {
+          "rank": 2,
+          "strength": "low",
+          "confidence": 0.2,
+          "description": "ControlType=Text, match #31 (window \"OrdersWindow\")",
+          "reason": "The 31st Text on the window. Breaks as soon as a Text is added, removed or moved. Use only as a last resort.",
+          "query": {
+            "controlType": "Text",
+            "index": 31,
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindAllDescendants(cf => cf.ByControlType(ControlType.Text))[30]",
+          "appium": "driver.FindElement(By.XPath(\"(//Text)[31]\"))"
+        }
+      ]
+    },
+    {
+      "screen": "OrdersWindow",
+      "element": "Custom(DataGridCell) \"Adventure Works\"",
+      "controlType": "Custom",
+      "name": "Adventure Works",
+      "note": "Add an AutomationId",
+      "locators": [
+        {
+          "rank": 1,
+          "strength": "medium",
+          "confidence": 0.6,
+          "description": "inside \"SO-1004\": Name=\"Adventure Works\" + ControlType=Custom (window \"OrdersWindow\")",
+          "reason": "Looks inside \"SO-1004\" (DataItem) first, where this element's name is unique. The name is shown text, so it changes if the wording or language changes.",
+          "query": {
+            "name": "Adventure Works",
+            "controlType": "Custom",
+            "within": "SO-1004",
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindFirstDescendant(cf => cf.ByAutomationId(\"SO-1004\")).FindFirstDescendant(cf => cf.ByName(\"Adventure Works\").And(cf.ByControlType(ControlType.Custom)))",
+          "appium": "driver.FindElement(MobileBy.AccessibilityId(\"SO-1004\")).FindElement(By.XPath(\".//Custom[@Name='Adventure Works']\"))"
+        },
+        {
+          "rank": 2,
+          "strength": "medium",
+          "confidence": 0.5,
+          "description": "Name=\"Adventure Works\" + ControlType=Custom (window \"OrdersWindow\")",
+          "reason": "The name is the text the user sees, so this breaks if the wording changes or the app is translated.",
+          "query": {
+            "name": "Adventure Works",
+            "controlType": "Custom",
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindFirstDescendant(cf => cf.ByName(\"Adventure Works\").And(cf.ByControlType(ControlType.Custom)))",
+          "appium": "driver.FindElement(By.XPath(\"//Custom[@Name='Adventure Works']\"))"
+        },
+        {
+          "rank": 3,
+          "strength": "low",
+          "confidence": 0.2,
+          "description": "ControlType=Custom, match #11 (window \"OrdersWindow\")",
+          "reason": "The 11th Custom on the window. Breaks as soon as a Custom is added, removed or moved. Use only as a last resort.",
+          "query": {
+            "controlType": "Custom",
+            "index": 11,
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindAllDescendants(cf => cf.ByControlType(ControlType.Custom))[10]",
+          "appium": "driver.FindElement(By.XPath(\"(//Custom)[11]\"))"
+        }
+      ]
+    },
+    {
+      "screen": "OrdersWindow",
+      "element": "Text \"Adventure Works\"",
+      "controlType": "Text",
+      "name": "Adventure Works",
+      "note": "Add an AutomationId",
+      "locators": [
+        {
+          "rank": 1,
+          "strength": "medium",
+          "confidence": 0.6,
+          "description": "inside \"SO-1004\": Name=\"Adventure Works\" + ControlType=Text (window \"OrdersWindow\")",
+          "reason": "Looks inside \"SO-1004\" (DataItem) first, where this element's name is unique. The name is shown text, so it changes if the wording or language changes.",
+          "query": {
+            "name": "Adventure Works",
+            "controlType": "Text",
+            "within": "SO-1004",
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindFirstDescendant(cf => cf.ByAutomationId(\"SO-1004\")).FindFirstDescendant(cf => cf.ByName(\"Adventure Works\").And(cf.ByControlType(ControlType.Text)))",
+          "appium": "driver.FindElement(MobileBy.AccessibilityId(\"SO-1004\")).FindElement(By.XPath(\".//Text[@Name='Adventure Works']\"))"
+        },
+        {
+          "rank": 2,
+          "strength": "medium",
+          "confidence": 0.5,
+          "description": "Name=\"Adventure Works\" + ControlType=Text (window \"OrdersWindow\")",
+          "reason": "The name is the text the user sees, so this breaks if the wording changes or the app is translated.",
+          "query": {
+            "name": "Adventure Works",
+            "controlType": "Text",
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindFirstDescendant(cf => cf.ByName(\"Adventure Works\").And(cf.ByControlType(ControlType.Text)))",
+          "appium": "driver.FindElement(By.XPath(\"//Text[@Name='Adventure Works']\"))"
+        },
+        {
+          "rank": 3,
+          "strength": "low",
+          "confidence": 0.2,
+          "description": "ControlType=Text, match #32 (window \"OrdersWindow\")",
+          "reason": "The 32nd Text on the window. Breaks as soon as a Text is added, removed or moved. Use only as a last resort.",
+          "query": {
+            "controlType": "Text",
+            "index": 32,
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindAllDescendants(cf => cf.ByControlType(ControlType.Text))[31]",
+          "appium": "driver.FindElement(By.XPath(\"(//Text)[32]\"))"
+        }
+      ]
+    },
+    {
+      "screen": "OrdersWindow",
+      "element": "Custom(DataGridCell) \"Item: Order { OrderNumber = SO-1004, Customer = Adventure W…\"",
+      "controlType": "Custom",
+      "name": "Item: Order { OrderNumber = SO-1004, Customer = Adventure Works }, Column Display Index: 2",
+      "note": "Add an AutomationId",
+      "locators": [
+        {
+          "rank": 1,
+          "strength": "medium",
+          "confidence": 0.6,
+          "description": "inside \"SO-1004\": Name=\"Item: Order { OrderNumber = SO-1004, Customer = Adventure Works }, Column Display Index: 2\" + ControlType=Custom (window \"OrdersWindow\")",
+          "reason": "Looks inside \"SO-1004\" (DataItem) first, where this element's name is unique. The name is shown text, so it changes if the wording or language changes.",
+          "query": {
+            "name": "Item: Order { OrderNumber = SO-1004, Customer = Adventure Works }, Column Display Index: 2",
+            "controlType": "Custom",
+            "within": "SO-1004",
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindFirstDescendant(cf => cf.ByAutomationId(\"SO-1004\")).FindFirstDescendant(cf => cf.ByName(\"Item: Order { OrderNumber = SO-1004, Customer = Adventure Works }, Column Display Index: 2\").And(cf.ByControlType(ControlType.Custom)))",
+          "appium": "driver.FindElement(MobileBy.AccessibilityId(\"SO-1004\")).FindElement(By.XPath(\".//Custom[@Name='Item: Order { OrderNumber = SO-1004, Customer = Adventure Works }, Column Display Index: 2']\"))"
+        },
+        {
+          "rank": 2,
+          "strength": "medium",
+          "confidence": 0.5,
+          "description": "Name=\"Item: Order { OrderNumber = SO-1004, Customer = Adventure Works }, Column Display Index: 2\" + ControlType=Custom (window \"OrdersWindow\")",
+          "reason": "The name is the text the user sees, so this breaks if the wording changes or the app is translated.",
+          "query": {
+            "name": "Item: Order { OrderNumber = SO-1004, Customer = Adventure Works }, Column Display Index: 2",
+            "controlType": "Custom",
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindFirstDescendant(cf => cf.ByName(\"Item: Order { OrderNumber = SO-1004, Customer = Adventure Works }, Column Display Index: 2\").And(cf.ByControlType(ControlType.Custom)))",
+          "appium": "driver.FindElement(By.XPath(\"//Custom[@Name='Item: Order { OrderNumber = SO-1004, Customer = Adventure Works }, Column Display Index: 2']\"))"
+        },
+        {
+          "rank": 3,
+          "strength": "low",
+          "confidence": 0.2,
+          "description": "ControlType=Custom, match #12 (window \"OrdersWindow\")",
+          "reason": "The 12th Custom on the window. Breaks as soon as a Custom is added, removed or moved. Use only as a last resort.",
+          "query": {
+            "controlType": "Custom",
+            "index": 12,
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindAllDescendants(cf => cf.ByControlType(ControlType.Custom))[11]",
+          "appium": "driver.FindElement(By.XPath(\"(//Custom)[12]\"))"
+        }
+      ]
+    },
+    {
+      "screen": "OrdersWindow",
+      "element": "Button \"View\"",
+      "controlType": "Button",
+      "name": "View",
+      "note": "Add an AutomationId",
+      "locators": [
+        {
+          "rank": 1,
+          "strength": "medium",
+          "confidence": 0.6,
+          "description": "inside \"SO-1004\": Name=\"View\" + ControlType=Button (window \"OrdersWindow\")",
+          "reason": "Looks inside \"SO-1004\" (DataItem) first, where this element's name is unique. The name is shown text, so it changes if the wording or language changes.",
+          "query": {
+            "name": "View",
+            "controlType": "Button",
+            "within": "SO-1004",
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindFirstDescendant(cf => cf.ByAutomationId(\"SO-1004\")).FindFirstDescendant(cf => cf.ByName(\"View\").And(cf.ByControlType(ControlType.Button)))",
+          "appium": "driver.FindElement(MobileBy.AccessibilityId(\"SO-1004\")).FindElement(By.XPath(\".//Button[@Name='View']\"))"
+        },
+        {
+          "rank": 2,
+          "strength": "low",
+          "confidence": 0.2,
+          "description": "ControlType=Button, match #17 (window \"OrdersWindow\")",
+          "reason": "The 17th Button on the window. Breaks as soon as a Button is added, removed or moved. Use only as a last resort.",
+          "query": {
+            "controlType": "Button",
+            "index": 17,
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindAllDescendants(cf => cf.ByControlType(ControlType.Button))[16]",
+          "appium": "driver.FindElement(By.XPath(\"(//Button)[17]\"))"
+        }
+      ]
+    },
+    {
+      "screen": "OrdersWindow",
+      "element": "TabItem \"Details\"",
+      "controlType": "TabItem",
+      "name": "Details",
+      "note": "Add an AutomationId",
+      "locators": [
+        {
+          "rank": 1,
+          "strength": "medium",
+          "confidence": 0.6,
+          "description": "inside \"OrderTabs\": Name=\"Details\" + ControlType=TabItem (window \"OrdersWindow\")",
+          "reason": "Looks inside \"OrderTabs\" (Tab) first, where this element's name is unique. The name is shown text, so it changes if the wording or language changes.",
+          "query": {
+            "name": "Details",
+            "controlType": "TabItem",
+            "within": "OrderTabs",
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindFirstDescendant(cf => cf.ByAutomationId(\"OrderTabs\")).FindFirstDescendant(cf => cf.ByName(\"Details\").And(cf.ByControlType(ControlType.TabItem)))",
+          "appium": "driver.FindElement(MobileBy.AccessibilityId(\"OrderTabs\")).FindElement(By.XPath(\".//TabItem[@Name='Details']\"))"
+        },
+        {
+          "rank": 2,
+          "strength": "medium",
+          "confidence": 0.5,
+          "description": "Name=\"Details\" + ControlType=TabItem (window \"OrdersWindow\")",
+          "reason": "The name is the text the user sees, so this breaks if the wording changes or the app is translated.",
+          "query": {
+            "name": "Details",
+            "controlType": "TabItem",
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindFirstDescendant(cf => cf.ByName(\"Details\").And(cf.ByControlType(ControlType.TabItem)))",
+          "appium": "driver.FindElement(By.XPath(\"//TabItem[@Name='Details']\"))"
+        },
+        {
+          "rank": 3,
+          "strength": "low",
+          "confidence": 0.2,
+          "description": "ControlType=TabItem, match #2 (window \"OrdersWindow\")",
+          "reason": "The 2nd TabItem on the window. Breaks as soon as a TabItem is added, removed or moved. Use only as a last resort.",
+          "query": {
+            "controlType": "TabItem",
+            "index": 2,
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindAllDescendants(cf => cf.ByControlType(ControlType.TabItem))[1]",
+          "appium": "driver.FindElement(By.XPath(\"(//TabItem)[2]\"))"
+        }
+      ]
+    },
+    {
+      "screen": "OrdersWindow",
+      "element": "Text \"Details\"",
+      "controlType": "Text",
+      "name": "Details",
+      "note": "Add an AutomationId",
+      "locators": [
+        {
+          "rank": 1,
+          "strength": "medium",
+          "confidence": 0.6,
+          "description": "inside \"OrderTabs\": Name=\"Details\" + ControlType=Text (window \"OrdersWindow\")",
+          "reason": "Looks inside \"OrderTabs\" (Tab) first, where this element's name is unique. The name is shown text, so it changes if the wording or language changes.",
+          "query": {
+            "name": "Details",
+            "controlType": "Text",
+            "within": "OrderTabs",
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindFirstDescendant(cf => cf.ByAutomationId(\"OrderTabs\")).FindFirstDescendant(cf => cf.ByName(\"Details\").And(cf.ByControlType(ControlType.Text)))",
+          "appium": "driver.FindElement(MobileBy.AccessibilityId(\"OrderTabs\")).FindElement(By.XPath(\".//Text[@Name='Details']\"))"
+        },
+        {
+          "rank": 2,
+          "strength": "medium",
+          "confidence": 0.5,
+          "description": "Name=\"Details\" + ControlType=Text (window \"OrdersWindow\")",
+          "reason": "The name is the text the user sees, so this breaks if the wording changes or the app is translated.",
+          "query": {
+            "name": "Details",
+            "controlType": "Text",
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindFirstDescendant(cf => cf.ByName(\"Details\").And(cf.ByControlType(ControlType.Text)))",
+          "appium": "driver.FindElement(By.XPath(\"//Text[@Name='Details']\"))"
+        },
+        {
+          "rank": 3,
+          "strength": "low",
+          "confidence": 0.2,
+          "description": "ControlType=Text, match #34 (window \"OrdersWindow\")",
+          "reason": "The 34th Text on the window. Breaks as soon as a Text is added, removed or moved. Use only as a last resort.",
+          "query": {
+            "controlType": "Text",
+            "index": 34,
+            "window": "OrdersWindow"
+          },
+          "flaUi": "window.FindAllDescendants(cf => cf.ByControlType(ControlType.Text))[33]",
+          "appium": "driver.FindElement(By.XPath(\"(//Text)[34]\"))"
+        }
+      ]
+    }
+  ]
+}

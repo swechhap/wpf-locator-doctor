@@ -23,6 +23,8 @@ internal sealed class CliApp(TextWriter stdout, TextWriter stderr)
     public const string JsonReportName = JsonReport.DefaultFileName;
     public const string MarkdownReportName = MarkdownReport.DefaultFileName;
     public const string LocatorReportName = LocatorReport.DefaultFileName;
+    public const string LocatorJsonName = LocatorReport.JsonFileName;
+    public const string LocatorCsvName = LocatorReport.CsvFileName;
 
     public int Run(IReadOnlyList<string> args)
     {
@@ -142,7 +144,10 @@ internal sealed class CliApp(TextWriter stdout, TextWriter stderr)
         {
             var locatorsPath = Path.Combine(o.OutDir, LocatorReportName);
             File.WriteAllText(locatorsPath, LocatorReport.Render(scan.Locators, scan.Target));
-            stdout.WriteLine($"Element locators: {Path.GetFullPath(locatorsPath)}");
+            File.WriteAllText(Path.Combine(o.OutDir, LocatorJsonName), LocatorReport.RenderJson(scan.Locators, scan.Target, card.GeneratedAt));
+            // UTF-8 with a byte order mark, so Excel shows non-English text correctly.
+            File.WriteAllText(Path.Combine(o.OutDir, LocatorCsvName), LocatorReport.RenderCsv(scan.Locators), new System.Text.UTF8Encoding(encoderShouldEmitUTF8Identifier: true));
+            stdout.WriteLine($"Element locators: {Path.GetFullPath(locatorsPath)} (also {LocatorJsonName} and {LocatorCsvName})");
         }
         stdout.WriteLine($"Data (use as --baseline next time): {Path.GetFullPath(jsonPath)}");
 

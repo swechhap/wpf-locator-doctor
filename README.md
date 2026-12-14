@@ -113,6 +113,15 @@ Both scans write two files into `./testability-report/`:
 - `testability-report.md`: the report for people (grade, what each check found, every problem with its fix).
 - `testability-report.json`: the same data for tools. Pass it as `--baseline` next time to check that no IDs disappeared.
 
+The live scan also writes the locators for every element it saw, so testers don't need an inspect tool:
+
+- `locators.md`: per screen, each element's AutomationId, name and best locator as FlaUI and Appium code, then the backup locators.
+- `locators.json`: every element with all its ranked locators, as fields and as code. Use it to generate page objects.
+- `locators.csv`: one row per locator, for spreadsheets. Filter on `Rank` = 1 for the best locator of each element.
+
+Every locator listed finds exactly one element on its window. Only open windows and list rows on screen are covered, so open
+each screen you need and scan again.
+
 ## Use it from an AI assistant (MCP server)
 
 The MCP server gives your AI assistant tools to work on your app's locators. Then just ask, for example:

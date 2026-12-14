@@ -208,7 +208,7 @@ public class LiveTreeWalkerTests
 
         var inTree = Assert.Single(screen.Elements, e => e.Hint == "Minimize the tree");
         Assert.Equal("System Tree", inTree.Context);
-        Assert.Equal("SystemTreeButton", IdHeuristics.SuggestId(inTree));
+        Assert.Equal("MinimizeTheTreeButton", IdHeuristics.SuggestId(inTree));     // the tooltip says what it does; the container only says where
 
         var refresh = Find(screen, "Refresh");
         Assert.Null(refresh.Context);
